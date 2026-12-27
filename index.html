@@ -1,0 +1,3024 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدرسہ حفظ و ناظرہ مینجمنٹ سسٹم</title>
+    <meta name="theme-color" content="#0b6b4f" />
+  <meta name="description" content="حفظ و ناظرہ کے مدرسے کے لیے مکمل تعلیمی، حاضری، سبق، سبقی، منزل، فیس، ماہانہ اور سالانہ رپورٹ ایپ — 100% آف لائن" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مدرسہ ایپ" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <style>
+    /* Theme Palette — Emerald & Warm Gold (Light Default + Dark Mode) */
+    :root {
+      --background: #f5f7f5;
+      --content: #f5f7f5;
+      --card: #ffffff;
+      --sidebar: #eef3ef;
+      --card-border: #e1e8e3;
+      --border: #cfdcd4;
+      --foreground: #14221b;
+      --muted-foreground: #52685d;
+      --placeholder: #7a9185;
+      --code-foreground: #0b6b4f;
+      --primary: #0b6b4f;
+      --primary-foreground: #ffffff;
+      --secondary: #ebf2ee;
+      --secondary-foreground: #173428;
+      --accent: #b8841c;
+      --link: #0b6b4f;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #0b6b4f;
+      --chart-2: #15803d;
+      --chart-3: #b8841c;
+      --chart-4: #0e7490;
+      --chart-5: #4f46e5;
+      --chart-6: #b91c1c;
+    }
+    html.dark {
+      --background: #0d1612;
+      --content: #0d1612;
+      --card: #13211b;
+      --sidebar: #101c17;
+      --card-border: #1e332a;
+      --border: #2a463a;
+      --foreground: #e8f1ec;
+      --muted-foreground: #96b0a3;
+      --placeholder: #6f8a7d;
+      --code-foreground: #5fd1a5;
+      --primary: #22a077;
+      --primary-foreground: #071912;
+      --secondary: #1b2f26;
+      --secondary-foreground: #dbeae2;
+      --accent: #e0b24d;
+      --link: #5fd1a5;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #34d399;
+      --chart-2: #4ade80;
+      --chart-3: #fbbf24;
+      --chart-4: #38bdf8;
+      --chart-5: #a78bfa;
+      --chart-6: #f87171;
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    h1, h2, h3, h4, p { margin: 0; }
+    button {
+      font-family: inherit;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      padding: 0;
+      cursor: pointer;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 0.5rem 0; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-black { border-color: #111111; }
+    .hover\:bg-\[var\(--secondary\)\]:hover { background-color: var(--secondary); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:underline:hover { text-decoration: underline; }
+
+    /* Layout & Display */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .z-40 { z-index: 40; }
+    .cursor-pointer { cursor: pointer; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Spacing */
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-10 { margin-top: 2.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .p-0 { padding: 0; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-16 { padding-bottom: 4rem; }
+
+    /* Sizing */
+    .w-10 { width: 2.5rem; }
+    .w-16 { width: 4rem; }
+    .w-20 { width: 5rem; }
+    .w-24 { width: 6rem; }
+    .w-28 { width: 7rem; }
+    .w-36 { width: 9rem; }
+    .w-40 { width: 10rem; }
+    .w-full { width: 100%; }
+    .h-2 { height: 0.5rem; }
+    .h-10 { height: 2.5rem; }
+    .h-full { height: 100%; }
+    .min-h-screen { min-height: 100vh; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[100px\] { min-width: 100px; }
+    .min-w-\[110px\] { min-width: 110px; }
+    .min-w-\[130px\] { min-width: 130px; }
+    .min-w-\[180px\] { min-width: 180px; }
+    .min-w-\[220px\] { min-width: 220px; }
+    .min-w-\[340px\] { min-width: 340px; }
+    .min-w-\[540px\] { min-width: 540px; }
+    .min-w-\[700px\] { min-width: 700px; }
+    .min-w-\[820px\] { min-width: 820px; }
+    .min-w-\[860px\] { min-width: 860px; }
+    .min-w-\[880px\] { min-width: 880px; }
+    .min-w-\[960px\] { min-width: 960px; }
+    .min-w-\[1000px\] { min-width: 1000px; }
+    .min-w-\[1040px\] { min-width: 1040px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-7xl { max-width: 80rem; }
+
+    /* Typography */
+    .text-xs { font-size: 0.75rem; line-height: 1.5; }
+    .text-sm { font-size: 0.875rem; line-height: 1.55; }
+    .text-base { font-size: 1rem; line-height: 1.5; }
+    .text-lg { font-size: 1.125rem; line-height: 1.45; }
+    .text-xl { font-size: 1.25rem; line-height: 1.35; }
+    .text-2xl { font-size: 1.5rem; line-height: 1.25; }
+    .font-normal { font-weight: 400; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    /* Borders & Radius */
+    .border { border-width: 1px; border-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-b-2 { border-bottom-width: 2px; border-bottom-style: solid; }
+    .border-dashed { border-style: dashed; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:text-sm { font-size: 0.875rem; }
+      .sm\:text-lg { font-size: 1.125rem; }
+      .sm\:text-2xl { font-size: 1.5rem; }
+      .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:col-span-2 { grid-column: span 2 / span 2; }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    /* Subtle emerald card elevation */
+    .card { box-shadow: 0 1px 2px rgba(10, 40, 28, 0.04); }
+    html.dark .card { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+    header { box-shadow: 0 1px 4px rgba(10, 40, 28, 0.06); }
+    .install-banner {
+      background: color-mix(in srgb, var(--primary) 12%, var(--card));
+      border-bottom: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    body.font-nastaliq {
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Alvi Nastaleeq', 'Noto Naskh Arabic', Tahoma, serif;
+      line-height: 2.05;
+    }
+    body.font-nastaliq input,
+    body.font-nastaliq select,
+    body.font-nastaliq textarea,
+    body.font-nastaliq .num {
+      font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .tab-scroll::-webkit-scrollbar { height: 4px; width: 4px; }
+    .tab-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      vertical-align: middle;
+    }
+    input, select, textarea {
+      background-color: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.6rem;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border-radius: 0.55rem;
+      padding: 0.45rem 0.9rem;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { opacity: 0.88; }
+    .btn-outline {
+      background: transparent;
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--secondary); }
+    .btn-danger {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 30%, transparent);
+    }
+    .btn-danger:hover {
+      background: color-mix(in srgb, var(--error) 22%, transparent);
+    }
+    .btn-sm {
+      padding: 0.28rem 0.6rem;
+      font-size: 12px;
+      border-radius: 0.45rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 0.85rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-success {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+    }
+    .badge-warning {
+      background: color-mix(in srgb, var(--warning) 18%, transparent);
+      color: var(--warning);
+    }
+    .badge-error {
+      background: color-mix(in srgb, var(--error) 15%, transparent);
+      color: var(--error);
+    }
+    .badge-primary {
+      background: color-mix(in srgb, var(--primary) 15%, transparent);
+      color: var(--primary);
+    }
+    .badge-muted {
+      background: var(--secondary);
+      color: var(--muted-foreground);
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.6rem;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-tab:hover {
+      background: var(--secondary);
+      color: var(--foreground);
+    }
+    .nav-tab.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .para-cell {
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.35rem 0.2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      user-select: none;
+    }
+    .para-cell:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .para-done {
+      background: color-mix(in srgb, var(--success) 20%, transparent);
+      border-color: color-mix(in srgb, var(--success) 55%, transparent);
+      color: var(--success);
+    }
+    .para-current {
+      background: color-mix(in srgb, var(--warning) 24%, transparent);
+      border-color: color-mix(in srgb, var(--warning) 60%, transparent);
+      color: var(--warning);
+    }
+    .para-todo {
+      background: var(--background);
+      color: var(--muted-foreground);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 60;
+      backdrop-filter: blur(2px);
+    }
+    .modal-box {
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .toast-container {
+      position: fixed;
+      bottom: 1rem;
+      left: 1rem;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .toast {
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--success);
+      padding: 0.65rem 1rem;
+      border-radius: 0.6rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      font-size: 13px;
+      font-weight: 600;
+      animation: slideIn 0.2s ease;
+    }
+    .toast.error { border-right-color: var(--error); }
+    .toast.warning { border-right-color: var(--warning); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .att-btn {
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .att-btn.active-present {
+      background: color-mix(in srgb, var(--success) 20%, transparent);
+      color: var(--success);
+      border-color: var(--success);
+    }
+    .att-btn.active-absent {
+      background: color-mix(in srgb, var(--error) 18%, transparent);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .att-btn.active-leave {
+      background: color-mix(in srgb, var(--warning) 22%, transparent);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+    .att-btn.active-late {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+      }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .card {
+        border: 1px solid #999 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      input, select, textarea {
+        border: none !important;
+        background: transparent !important;
+        color: #000 !important;
+        padding: 0 !important;
+      }
+      th, td {
+        border: 1px solid #bbb !important;
+        padding: 4px 6px !important;
+        color: #000 !important;
+      }
+      .badge {
+        border: 1px solid #999 !important;
+        background: transparent !important;
+        color: #000 !important;
+      }
+      .modal-backdrop {
+        position: static !important;
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      .modal-box {
+        border: none !important;
+        box-shadow: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+
+  <!-- Header -->
+  <header class="no-print sticky top-0 z-40 bg-[var(--card)] border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 id="headerMadrasaName" class="text-base sm:text-lg font-bold truncate">مدرسہ دارالعلوم تجوید القرآن</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">حفظ و ناظرہ تعلیمی ریکارڈ، حاضری، فیس اور سالانہ رپورٹ سسٹم</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="storageBadge" class="badge badge-success">محفوظ شدہ</span>
+          <button id="installBtn" class="btn btn-secondary btn-sm" onclick="triggerInstallApp()" title="موبائل یا کمپیوٹر پر انسٹال کریں">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            ایپ انسٹال
+          </button>
+          <button id="themeToggleBtn" class="btn btn-outline btn-sm" onclick="toggleTheme()" title="رنگ تبدیل کریں">🌙</button>
+          <button class="btn btn-primary btn-sm" onclick="openStudentModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            نیا طالب علم
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav id="mainNav" class="flex items-center gap-1.5 overflow-x-auto tab-scroll pb-0.5">
+        <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">ڈیش بورڈ</button>
+        <button class="nav-tab" data-tab="daily" onclick="switchTab('daily')">روزانہ ریکارڈ و حاضری</button>
+        <button class="nav-tab" data-tab="students" onclick="switchTab('students')">طلبہ کا ریکارڈ</button>
+        <button class="nav-tab" data-tab="fees" onclick="switchTab('fees')">فیس کا ریکارڈ</button>
+        <button class="nav-tab" data-tab="monthly" onclick="switchTab('monthly')">ماہانہ رپورٹ</button>
+        <button class="nav-tab" data-tab="annual" onclick="switchTab('annual')">سالانہ ریکارڈ</button>
+        <button class="nav-tab" data-tab="settings" onclick="switchTab('settings')">سیٹنگز و بیک اپ</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Print Header -->
+  <div id="printHeader" class="print-only px-4 pt-2 pb-3 border-b-2 border-black mb-4 text-center">
+    <div id="printMadrasaName" class="text-xl font-bold"></div>
+    <p id="printMadrasaSub" class="text-xs"></p>
+    <h2 id="printReportTitle" class="text-base font-bold mt-2"></h2>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 pb-16">
+    <div id="appView"></div>
+  </main>
+
+  <!-- Print Signatures -->
+  <div id="printFooter" class="print-only max-w-7xl mx-auto px-4 mt-10 pt-6">
+    <div style="display:flex;justify-content:space-between;text-align:center;font-size:12px;">
+      <div style="width:30%;border-top:1px solid #333;padding-top:6px;">دستخط استاذ</div>
+      <div style="width:30%;border-top:1px solid #333;padding-top:6px;">دستخط مہتمم</div>
+      <div style="width:30%;border-top:1px solid #333;padding-top:6px;">دستخط والد / سرپرست</div>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modalRoot"></div>
+
+  <!-- Toasts -->
+  <div id="toastContainer" class="toast-container no-print"></div>
+
+  <script>
+    // =========================================================================
+    // Constants & Utilities
+    // =========================================================================
+    const STORAGE_KEY = 'madrasa_hifz_nazra_app_v1';
+    const URDU_MONTHS = [
+      'جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون',
+      'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'
+    ];
+    const DEPTS = ['حفظ', 'ناظرہ', 'قاعدہ'];
+    const QUALITY_OPTIONS = ['ممتاز', 'بہترین', 'اچھا', 'متوسط', 'کمزور', 'نہیں سنایا'];
+    const PAY_METHODS = ['نقد', 'ایزی پیسہ', 'جاز کیش', 'بینک ٹرانسفر'];
+    const PROMOTION_OPTIONS = ['زیر تعلیم', 'ترقی یافتہ', 'تکمیل حفظ', 'تکمیل ناظرہ', 'مزید محنت درکار'];
+    const ATT_MAP = {
+      present: { label: 'حاضر', short: 'ح', cls: 'badge-success', btn: 'active-present' },
+      absent:  { label: 'غیر حاضر', short: 'غ', cls: 'badge-error', btn: 'active-absent' },
+      leave:   { label: 'رخصت', short: 'ر', cls: 'badge-warning', btn: 'active-leave' },
+      late:    { label: 'تاخیر', short: 'ت', cls: 'badge-primary', btn: 'active-late' }
+    };
+
+    const TODAY = new Date();
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function toISO(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+    function getTodayISO() { return toISO(new Date()); }
+    function getMonthKey(isoDate) { return (isoDate || getTodayISO()).slice(0, 7); }
+    function formatMonthLabel(monthKey) {
+      const [y, m] = monthKey.split('-').map(Number);
+      return `${URDU_MONTHS[m - 1]} ${y}`;
+    }
+    function formatRs(val) {
+      const num = Number(val) || 0;
+      return `روپے ${num.toLocaleString('en-US')}`;
+    }
+    function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+    function daysInMonth(year, month1Based) {
+      return new Date(year, month1Based, 0).getDate();
+    }
+
+    // =========================================================================
+    // Storage & State
+    // =========================================================================
+    let memoryFallback = false;
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateStorageBadge(true);
+      } catch (e) {
+        memoryFallback = true;
+        updateStorageBadge(false);
+      }
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students)) return parsed;
+        }
+      } catch (e) {
+        memoryFallback = true;
+      }
+      return null;
+    }
+    function updateStorageBadge(ok) {
+      const el = document.getElementById('storageBadge');
+      if (!el) return;
+      if (ok && !memoryFallback) {
+        el.className = 'badge badge-success';
+        el.textContent = 'خودکار محفوظ';
+      } else {
+        el.className = 'badge badge-warning';
+        el.textContent = 'عارضی سیشن';
+      }
+    }
+
+    function createSampleData() {
+      const now = new Date();
+      const curY = now.getFullYear();
+      const curM = now.getMonth() + 1;
+      const curMonthKey = `${curY}-${pad2(curM)}`;
+      const todayIso = toISO(now);
+
+      const makeParas = (doneCount, curPara) => {
+        const arr = Array(30).fill('todo');
+        for (let i = 0; i < 30; i++) {
+          if (i < doneCount) arr[i] = 'done';
+          else if (i + 1 === curPara) arr[i] = 'current';
+        }
+        return arr;
+      };
+
+      const students = [
+        {
+          id: 'st_1', rollNo: '101', name: 'محمد احمد', fatherName: 'طارق محمود',
+          dept: 'حفظ', ustad: 'قاری سلیمان', phone: '0300-4455112', address: 'گلبرگ، لاہور',
+          monthlyFee: 2000, admissionDate: `${curY - 1}-03-10`, status: 'فعال',
+          currentPara: 18, currentSurah: 'سپارہ 18، المومنون', targetDesc: 'سال کے آخر تک 25 سپارے',
+          notes: 'ذہین اور محنتی طالب علم ہے', paras: makeParas(17, 18)
+        },
+        {
+          id: 'st_2', rollNo: '102', name: 'عبداللہ بلال', fatherName: 'بلال حسین',
+          dept: 'حفظ', ustad: 'قاری سلیمان', phone: '0321-7788990', address: 'ماڈل ٹاؤن، لاہور',
+          monthlyFee: 2000, admissionDate: `${curY - 2}-01-15`, status: 'فعال',
+          currentPara: 28, currentSurah: 'سپارہ 28، المجادلہ', targetDesc: 'تکمیل حفظ ان شاء اللہ',
+          notes: 'منزل مضبوط ہے', paras: makeParas(27, 28)
+        },
+        {
+          id: 'st_3', rollNo: '103', name: 'عمر فاروق', fatherName: 'محمد اکرم',
+          dept: 'حفظ', ustad: 'قاری سلیمان', phone: '0333-1122334', address: 'جوہر ٹاؤن، لاہور',
+          monthlyFee: 1500, admissionDate: `${curY}-02-05`, status: 'فعال',
+          currentPara: 7, currentSurah: 'سپارہ 7، المائدہ', targetDesc: '10 سپارے مکمل',
+          notes: 'سبقی میں مزید توجہ کی ضرورت ہے', paras: makeParas(6, 7)
+        },
+        {
+          id: 'st_4', rollNo: '104', name: 'حسنین علی', fatherName: 'شاہد اقبال',
+          dept: 'حفظ', ustad: 'قاری نعمان', phone: '0301-5566778', address: 'شالیمار، لاہور',
+          monthlyFee: 1500, admissionDate: `${curY - 1}-09-01`, status: 'فعال',
+          currentPara: 12, currentSurah: 'سپارہ 12، ھود', targetDesc: '15 سپارے مکمل',
+          notes: 'تجوید اچھی ہے', paras: makeParas(11, 12)
+        },
+        {
+          id: 'st_5', rollNo: '105', name: 'زین العابدین', fatherName: 'عبدالرحمٰن',
+          dept: 'حفظ', ustad: 'قاری نعمان', phone: '0345-9900112', address: 'سمن آباد، لاہور',
+          monthlyFee: 1000, admissionDate: `${curY}-01-20`, status: 'فعال',
+          currentPara: 4, currentSurah: 'سپارہ 4، آل عمران', targetDesc: '8 سپارے',
+          notes: 'رعایتی فیس', paras: makeParas(3, 4)
+        },
+        {
+          id: 'st_6', rollNo: '106', name: 'فاطمہ زہرا', fatherName: 'کامران صدیقی',
+          dept: 'ناظرہ', ustad: 'معلمہ آمنہ', phone: '0312-3344556', address: 'اقبال ٹاؤن، لاہور',
+          monthlyFee: 1200, admissionDate: `${curY}-04-12`, status: 'فعال',
+          currentPara: 15, currentSurah: 'سپارہ 15، بنی اسرائیل', targetDesc: 'مکمل ناظرہ قرآن',
+          notes: 'روانی بہترین ہے', paras: makeParas(14, 15)
+        },
+        {
+          id: 'st_7', rollNo: '107', name: 'عائشہ صدیقہ', fatherName: 'فیصل ندیم',
+          dept: 'ناظرہ', ustad: 'معلمہ آمنہ', phone: '0302-6677889', address: 'گارڈن ٹاؤن، لاہور',
+          monthlyFee: 1200, admissionDate: `${curY}-06-01`, status: 'فعال',
+          currentPara: 9, currentSurah: 'سپارہ 9، الاعراف', targetDesc: 'مکمل ناظرہ',
+          notes: 'باقاعدہ حاضری', paras: makeParas(8, 9)
+        },
+        {
+          id: 'st_8', rollNo: '108', name: 'ابراہیم حسن', fatherName: 'حسن رضا',
+          dept: 'قاعدہ', ustad: 'قاری نعمان', phone: '0306-2233445', address: 'ٹھوکر نیاز بیگ، لاہور',
+          monthlyFee: 1000, admissionDate: `${curY}-10-03`, status: 'فعال',
+          currentPara: 1, currentSurah: 'نورانی قاعدہ، تختی 11', targetDesc: 'قاعدہ مکمل کر کے ناظرہ',
+          notes: 'نیا داخلہ', paras: makeParas(0, 1)
+        }
+      ];
+
+      const dailyRecords = {};
+      const fees = {};
+      const monthlyExams = {};
+      const annualPromotions = {};
+
+      // Generate sample records across months of current year up to today
+      const startMonth = Math.max(1, curM - 5);
+      for (let m = startMonth; m <= curM; m++) {
+        const mk = `${curY}-${pad2(m)}`;
+        fees[mk] = {};
+        monthlyExams[mk] = {};
+
+        const maxDay = (m === curM) ? Math.min(now.getDate(), 28) : 20;
+        const step = (m === curM) ? 1 : 2;
+        for (let d = 1; d <= maxDay; d += step) {
+          const dt = new Date(curY, m - 1, d);
+          if (dt.getDay() === 5) continue; // Skip Friday
+          const dk = toISO(dt);
+          dailyRecords[dk] = {};
+
+          students.forEach((st, idx) => {
+            const seed = (d * 7 + m * 13 + idx * 11) % 19;
+            let att = 'present';
+            if (seed === 0 && !(dk === todayIso && idx < 6)) att = 'absent';
+            else if (seed === 1 && idx !== 1) att = 'leave';
+            else if (seed === 2) att = 'late';
+
+            const isHifz = st.dept === 'حفظ';
+            const isNazra = st.dept === 'ناظرہ';
+
+            const baseLine = isHifz ? (10 + (idx % 3) * 3) : isNazra ? (22 + (idx % 2) * 8) : 6;
+            const sabaqLines = att === 'absent' || att === 'leave' ? 0 : baseLine + (d % 4);
+            const manzilParas = (att === 'absent' || att === 'leave') ? 0
+              : isHifz ? (idx === 1 ? 3 : idx === 0 ? 2 : idx === 2 ? 0.5 : 1)
+              : isNazra ? 0.5 : 0;
+
+            const paraOffset = Math.max(1, st.currentPara - (curM - m));
+            const sabaqLabel = isHifz
+              ? `سپارہ ${paraOffset}، صفحہ ${Math.min(20, (d % 18) + 1)}`
+              : isNazra
+                ? `سپارہ ${paraOffset}، رکوع ${(d % 12) + 1}`
+                : `تختی ${Math.min(17, 6 + Math.floor(d / 3))}`;
+
+            const sabqiLabel = isHifz
+              ? `سپارہ ${paraOffset} کا گزشتہ حصہ`
+              : isNazra ? `گزشتہ ${Math.max(1, (d % 3) + 1)} صفحے` : 'گزشتہ تختی';
+
+            const manzilDesc = isHifz
+              ? (manzilParas >= 2 ? `سپارہ ${(d % Math.max(1, paraOffset - 1)) + 1} تا ${Math.min(paraOffset - 1 || 1, (d % Math.max(1, paraOffset - 1)) + Math.ceil(manzilParas))}`
+                : manzilParas > 0 ? `سپارہ ${(d % Math.max(1, paraOffset - 1)) + 1}` : 'نہیں سنائی')
+              : isNazra ? 'نصف سپارہ دہرائی' : '';
+
+            const qList = ['ممتاز', 'بہترین', 'اچھا', 'اچھا', 'متوسط', 'کمزور'];
+            const grade = (att === 'absent' || att === 'leave') ? 'نہیں سنایا'
+              : (idx === 2 && seed % 3 === 0) ? 'کمزور' : qList[(d + idx) % 5];
+
+            dailyRecords[dk][st.id] = {
+              attendance: att,
+              sabaq: (att === 'absent' || att === 'leave') ? '' : sabaqLabel,
+              sabaqLines,
+              sabqi: (att === 'absent' || att === 'leave') ? '' : sabqiLabel,
+              sabqiQuality: (att === 'absent' || att === 'leave') ? 'نہیں سنایا' : grade,
+              manzilDesc,
+              manzilParas,
+              grade,
+              note: (idx === 2 && grade === 'کمزور') ? 'گھر پر دہرائی کی ضرورت' : ''
+            };
+          });
+        }
+
+        // Fee records per month
+        students.forEach((st, idx) => {
+          const isCurrent = m === curM;
+          let status = 'paid';
+          let discount = idx === 4 ? 200 : 0;
+          const due = Math.max(0, st.monthlyFee - discount);
+          let paid = due;
+          if (isCurrent) {
+            if (idx === 2) { status = 'unpaid'; paid = 0; }
+            else if (idx === 4) { status = 'partial'; paid = 400; }
+            else if (idx === 7) { status = 'exempt'; discount = st.monthlyFee; paid = 0; }
+          } else if (m === curM - 1 && idx === 2) {
+            status = 'partial'; paid = 750;
+          }
+          fees[mk][st.id] = {
+            amount: st.monthlyFee,
+            discount,
+            paid,
+            status,
+            method: idx % 2 === 0 ? 'نقد' : 'ایزی پیسہ',
+            paidDate: paid > 0 ? `${mk}-0${Math.min(9, (idx % 8) + 2)}` : '',
+            receiptNo: paid > 0 ? `R-${1000 + m * 10 + idx}` : '',
+            note: status === 'exempt' ? 'یتیم / مستحق وظیفہ' : ''
+          };
+        });
+
+        // Monthly exam marks
+        students.forEach((st, idx) => {
+          if (m === curM && idx > 3) return;
+          monthlyExams[mk][st.id] = {
+            rangeStartOverride: '',
+            rangeEndOverride: '',
+            tajweed: String(22 + (idx % 4) * 2),
+            hifz: String(40 + ((idx + m) % 5) * 2),
+            discipline: String(17 + (idx % 3)),
+            remarks: idx === 2 ? 'مزید محنت درکار ہے' : 'ماشاءاللہ اچھی ترقی ہے'
+          };
+        });
+      }
+
+      // Guarantee today exists
+      if (!dailyRecords[todayIso]) {
+        dailyRecords[todayIso] = {};
+        students.forEach((st, idx) => {
+          dailyRecords[todayIso][st.id] = {
+            attendance: idx === 2 ? 'absent' : 'present',
+            sabaq: idx === 2 ? '' : `سپارہ ${st.currentPara}، صفحہ 12`,
+            sabaqLines: idx === 2 ? 0 : (st.dept === 'حفظ' ? 12 : 20),
+            sabqi: idx === 2 ? '' : `گزشتہ صفحہ`,
+            sabqiQuality: idx === 2 ? 'نہیں سنایا' : 'اچھا',
+            manzilDesc: st.dept === 'حفظ' ? (idx === 1 ? 'سپارہ 1 تا 3' : 'سپارہ 1') : '',
+            manzilParas: idx === 2 ? 0 : (idx === 1 ? 3 : st.dept === 'حفظ' ? 1 : 0.5),
+            grade: idx === 2 ? 'نہیں سنایا' : 'بہترین',
+            note: ''
+          };
+        });
+      }
+
+      annualPromotions[String(curY)] = {};
+      students.forEach((st, idx) => {
+        annualPromotions[String(curY)][st.id] = {
+          result: idx === 1 ? 'ترقی یافتہ' : 'زیر تعلیم',
+          annualMarks: idx < 3 ? String(82 + idx * 4) : '',
+          remarks: ''
+        };
+      });
+
+      return {
+        settings: {
+          madrasaName: 'مدرسہ دارالعلوم تجوید القرآن',
+          muhtamim: 'قاری محمد سلیمان صاحب',
+          phone: '0300-1234567',
+          address: 'لاہور، پاکستان',
+          fontMode: 'clean'
+        },
+        students,
+        dailyRecords,
+        fees,
+        monthlyExams,
+        annualPromotions,
+        receiptSeq: 1201,
+        _curMonthKey: curMonthKey
+      };
+    }
+
+    let state = loadState() || createSampleData();
+    if (!state.settings) {
+      state.settings = {
+        madrasaName: 'مدرسہ دارالعلوم تجوید القرآن',
+        muhtamim: 'قاری محمد سلیمان صاحب',
+        phone: '',
+        address: '',
+        fontMode: 'clean'
+      };
+    }
+    if (!state.dailyRecords) state.dailyRecords = {};
+    if (!state.fees) state.fees = {};
+    if (!state.monthlyExams) state.monthlyExams = {};
+    if (!state.annualPromotions) state.annualPromotions = {};
+
+    // UI Filter State
+    let ui = {
+      activeTab: 'dashboard',
+      dailyDate: getTodayISO(),
+      dailyDept: 'all',
+      studentSearch: '',
+      studentDept: 'all',
+      studentStatus: 'all',
+      selectedStudentId: null,
+      feeMonth: getMonthKey(getTodayISO()),
+      feeStatus: 'all',
+      feeDept: 'all',
+      monthlyMonth: getMonthKey(getTodayISO()),
+      monthlyDept: 'all',
+      monthlyStudentId: 'all',
+      annualYear: String(new Date().getFullYear()),
+      annualStudentId: 'all'
+    };
+
+    // =========================================================================
+    // Toast & Modal Helpers
+    // =========================================================================
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      div.className = `toast ${type}`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => div.remove(), 260);
+      }, 2800);
+    }
+
+    function openModal(html) {
+      const root = document.getElementById('modalRoot');
+      root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()">${html}</div>`;
+    }
+    function closeModal() {
+      document.getElementById('modalRoot').innerHTML = '';
+    }
+    function confirmAction(title, message, onConfirm) {
+      openModal(`
+        <div class="modal-box max-w-md p-5 space-y-4">
+          <h3 class="text-base font-bold">${escapeHtml(title)}</h3>
+          <p class="text-sm text-[var(--muted-foreground)]">${escapeHtml(message)}</p>
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">منسوخ کریں</button>
+            <button class="btn btn-danger btn-sm" id="confirmYesBtn">جی ہاں، تصدیق کریں</button>
+          </div>
+        </div>
+      `);
+      document.getElementById('confirmYesBtn').onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+    }
+
+    // =========================================================================
+    // Data Computation Helpers
+    // =========================================================================
+    function getStudentById(id) {
+      return state.students.find(s => s.id === id) || null;
+    }
+
+    function getFeeRecord(monthKey, studentId) {
+      const st = getStudentById(studentId);
+      const base = st ? Number(st.monthlyFee) || 0 : 0;
+      const existing = state.fees[monthKey]?.[studentId];
+      if (existing) {
+        const discount = Number(existing.discount) || 0;
+        const amount = Number(existing.amount ?? base);
+        const due = Math.max(0, amount - discount);
+        const paid = Number(existing.paid) || 0;
+        const balance = existing.status === 'exempt' ? 0 : Math.max(0, due - paid);
+        return { ...existing, amount, discount, due, paid, balance };
+      }
+      return {
+        amount: base, discount: 0, due: base, paid: 0, balance: base,
+        status: base === 0 ? 'exempt' : 'unpaid', method: 'نقد', paidDate: '', receiptNo: '', note: ''
+      };
+    }
+
+    function computeMonthStats(monthKey, studentId) {
+      const dates = Object.keys(state.dailyRecords)
+        .filter(d => d.startsWith(monthKey))
+        .sort();
+
+      let present = 0, absent = 0, leave = 0, late = 0;
+      let totalLines = 0, totalParas = 0;
+      let sabaqDays = 0, sabqiDays = 0, weakDays = 0;
+      let rangeStart = '', rangeEnd = '';
+
+      dates.forEach(d => {
+        const rec = state.dailyRecords[d]?.[studentId];
+        if (!rec) return;
+        if (rec.attendance === 'present') present++;
+        else if (rec.attendance === 'absent') absent++;
+        else if (rec.attendance === 'leave') leave++;
+        else if (rec.attendance === 'late') late++;
+
+        const lines = Number(rec.sabaqLines) || 0;
+        const paras = Number(rec.manzilParas) || 0;
+        totalLines += lines;
+        totalParas += paras;
+
+        if (rec.sabaq && rec.sabaq.trim()) {
+          sabaqDays++;
+          if (!rangeStart) rangeStart = rec.sabaq.trim();
+          rangeEnd = rec.sabaq.trim();
+        }
+        if (rec.sabqi && rec.sabqi.trim() && rec.sabqiQuality !== 'نہیں سنایا') {
+          sabqiDays++;
+        }
+        if (rec.grade === 'کمزور' || rec.sabqiQuality === 'کمزور') {
+          weakDays++;
+        }
+      });
+
+      const recordedDays = present + absent + leave + late;
+      const attPct = recordedDays > 0 ? Math.round(((present + late) / recordedDays) * 100) : 0;
+
+      const exam = state.monthlyExams[monthKey]?.[studentId] || {};
+      const displayStart = (exam.rangeStartOverride && exam.rangeStartOverride.trim()) || rangeStart || '—';
+      const displayEnd = (exam.rangeEndOverride && exam.rangeEndOverride.trim()) || rangeEnd || '—';
+      const totalMarks = (Number(exam.tajweed) || 0) + (Number(exam.hifz) || 0) + (Number(exam.discipline) || 0);
+      const hasMarks = (exam.tajweed !== '' && exam.tajweed !== undefined) ||
+                       (exam.hifz !== '' && exam.hifz !== undefined) ||
+                       (exam.discipline !== '' && exam.discipline !== undefined);
+
+      return {
+        monthKey, recordedDays, present, absent, leave, late, attPct,
+        totalLines, totalParas: round1(totalParas),
+        sabaqDays, sabqiDays, weakDays,
+        rangeStart: displayStart, rangeEnd: displayEnd,
+        exam, hasMarks, totalMarks
+      };
+    }
+
+    function computeAnnualStats(yearStr, studentId) {
+      let present = 0, absent = 0, leave = 0, late = 0;
+      let totalLines = 0, totalParas = 0, sabaqDays = 0, sabqiDays = 0;
+      let feeDue = 0, feePaid = 0, feeBalance = 0;
+      let firstRange = '', lastRange = '';
+      const monthly = [];
+
+      for (let m = 1; m <= 12; m++) {
+        const mk = `${yearStr}-${pad2(m)}`;
+        const ms = computeMonthStats(mk, studentId);
+        const fr = getFeeRecord(mk, studentId);
+        present += ms.present; absent += ms.absent; leave += ms.leave; late += ms.late;
+        totalLines += ms.totalLines;
+        totalParas += ms.totalParas;
+        sabaqDays += ms.sabaqDays;
+        sabqiDays += ms.sabqiDays;
+
+        // Only accumulate fees for months that have activity or fee records
+        if (ms.recordedDays > 0 || state.fees[mk]?.[studentId]) {
+          feeDue += fr.due;
+          feePaid += fr.paid;
+          feeBalance += fr.balance;
+        }
+        if (ms.rangeStart !== '—' && !firstRange) firstRange = ms.rangeStart;
+        if (ms.rangeEnd !== '—') lastRange = ms.rangeEnd;
+
+        monthly.push({ ...ms, monthNum: m, monthName: URDU_MONTHS[m - 1], fee: fr });
+      }
+      const recordedDays = present + absent + leave + late;
+      const attPct = recordedDays > 0 ? Math.round(((present + late) / recordedDays) * 100) : 0;
+      const promo = state.annualPromotions[yearStr]?.[studentId] || { result: 'زیر تعلیم', annualMarks: '', remarks: '' };
+      return {
+        yearStr, recordedDays, present, absent, leave, late, attPct,
+        totalLines, totalParas: round1(totalParas), sabaqDays, sabqiDays,
+        feeDue, feePaid, feeBalance,
+        firstRange: firstRange || '—', lastRange: lastRange || '—',
+        monthly, promo
+      };
+    }
+
+    function countCompletedParas(student) {
+      if (!student || !Array.isArray(student.paras)) return 0;
+      return student.paras.filter(p => p === 'done').length;
+    }
+
+    function getFeeStatusBadge(status) {
+      if (status === 'paid') return '<span class="badge badge-success">ادا شدہ</span>';
+      if (status === 'partial') return '<span class="badge badge-warning">جزوی ادا</span>';
+      if (status === 'exempt') return '<span class="badge badge-primary">معاف / وظیفہ</span>';
+      return '<span class="badge badge-error">باقی</span>';
+    }
+
+    function getGradeBadge(grade) {
+      if (!grade || grade === 'نہیں سنایا') return '<span class="badge badge-muted">نہیں سنایا</span>';
+      if (grade === 'ممتاز' || grade === 'بہترین') return `<span class="badge badge-success">${escapeHtml(grade)}</span>`;
+      if (grade === 'اچھا' || grade === 'متوسط') return `<span class="badge badge-primary">${escapeHtml(grade)}</span>`;
+      return `<span class="badge badge-error">${escapeHtml(grade)}</span>`;
+    }
+
+    // =========================================================================
+    // Header / Navigation / Print
+    // =========================================================================
+    function applyHeaderAndFont() {
+      const s = state.settings;
+      document.getElementById('headerMadrasaName').textContent = s.madrasaName || 'مدرسہ حفظ و ناظرہ';
+      document.getElementById('printMadrasaName').textContent = s.madrasaName || 'مدرسہ حفظ و ناظرہ';
+      document.getElementById('printMadrasaSub').textContent = [s.muhtamim, s.phone, s.address].filter(Boolean).join('  |  ');
+      document.body.classList.toggle('font-nastaliq', s.fontMode === 'nastaliq');
+      updateStorageBadge(!memoryFallback);
+    }
+
+    function switchTab(tab, keepSelectedStudent = false) {
+      ui.activeTab = tab;
+      if (!keepSelectedStudent) ui.selectedStudentId = null;
+      document.querySelectorAll('#mainNav .nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function printReport(title) {
+      document.getElementById('printReportTitle').textContent = title || 'تعلیمی رپورٹ';
+      window.print();
+    }
+
+    // =========================================================================
+    // SVG Bar Chart Helper (pure inline SVG, theme-aware)
+    // =========================================================================
+    function renderBarChartSVG(items, opts = {}) {
+      const height = opts.height || 180;
+      const color = opts.color || 'var(--chart-1)';
+      const valueSuffix = opts.suffix || '';
+      const maxVal = Math.max(1, ...items.map(i => Number(i.value) || 0));
+      const barCount = items.length || 1;
+      const svgW = Math.max(360, barCount * 46);
+      const padTop = 24, padBottom = 34, padX = 14;
+      const plotH = height - padTop - padBottom;
+      const slotW = (svgW - padX * 2) / barCount;
+      const barW = Math.min(28, Math.max(12, slotW * 0.56));
+
+      let bars = '';
+      items.forEach((it, idx) => {
+        const v = Number(it.value) || 0;
+        const h = (v / maxVal) * plotH;
+        const x = padX + idx * slotW + (slotW - barW) / 2;
+        const y = padTop + plotH - h;
+        const cx = x + barW / 2;
+        bars += `
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}" rx="4" fill="${color}" opacity="${v === 0 ? 0.18 : 0.92}">
+            <title>${escapeHtml(it.label)}: ${v}${escapeHtml(valueSuffix)}</title>
+          </rect>
+          <text x="${cx.toFixed(1)}" y="${Math.max(14, y - 5).toFixed(1)}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${v > 0 ? round1(v) : ''}</text>
+          <text x="${cx.toFixed(1)}" y="${height - 10}" text-anchor="middle" font-size="12" fill="var(--foreground)">${escapeHtml(it.label)}</text>
+        `;
+      });
+
+      return `
+        <div class="w-full overflow-x-auto" dir="ltr">
+          <svg viewBox="0 0 ${svgW} ${height}" class="w-full" style="height:${height}px;display:block;">
+            <line x1="${padX}" y1="${padTop + plotH}" x2="${svgW - padX}" y2="${padTop + plotH}" stroke="var(--border)" stroke-width="1" />
+            ${bars}
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // View: Dashboard
+    // =========================================================================
+    function renderDashboard() {
+      const activeStudents = state.students.filter(s => s.status === 'فعال');
+      const hifzCount = activeStudents.filter(s => s.dept === 'حفظ').length;
+      const nazraCount = activeStudents.filter(s => s.dept === 'ناظرہ').length;
+      const qaidaCount = activeStudents.filter(s => s.dept === 'قاعدہ').length;
+
+      const todayKey = getTodayISO();
+      const todayRec = state.dailyRecords[todayKey] || {};
+      let tPresent = 0, tAbsent = 0, tLeave = 0, tParas = 0;
+      activeStudents.forEach(s => {
+        const r = todayRec[s.id];
+        if (!r) return;
+        if (r.attendance === 'present' || r.attendance === 'late') tPresent++;
+        else if (r.attendance === 'absent') tAbsent++;
+        else if (r.attendance === 'leave') tLeave++;
+        tParas += Number(r.manzilParas) || 0;
+      });
+
+      const mk = getMonthKey(todayKey);
+      let feeDue = 0, feeCollected = 0, feeBalance = 0;
+      const pendingStudents = [];
+      activeStudents.forEach(s => {
+        const fr = getFeeRecord(mk, s.id);
+        feeDue += fr.due;
+        feeCollected += fr.paid;
+        feeBalance += fr.balance;
+        if (fr.balance > 0) pendingStudents.push({ student: s, balance: fr.balance });
+      });
+
+      // Attention alerts
+      const alerts = [];
+      activeStudents.forEach(s => {
+        const ms = computeMonthStats(mk, s.id);
+        if (ms.absent >= 3) {
+          alerts.push({ name: s.name, id: s.id, type: 'error', text: `اس ماہ ${ms.absent} غیر حاضریاں` });
+        } else if (ms.weakDays >= 2) {
+          alerts.push({ name: s.name, id: s.id, type: 'warning', text: `${ms.weakDays} دن کمزور سبق / سبقی` });
+        }
+      });
+      pendingStudents.slice(0, 4).forEach(p => {
+        alerts.push({ name: p.student.name, id: p.student.id, type: 'primary', text: `فیس بقایا: ${formatRs(p.balance)}` });
+      });
+
+      // Last 7 recorded days chart
+      const recentDates = Object.keys(state.dailyRecords).sort().slice(-7);
+      const chartItems = recentDates.map(dk => {
+        const dayObj = state.dailyRecords[dk] || {};
+        let sumParas = 0;
+        Object.values(dayObj).forEach(r => { sumParas += Number(r.manzilParas) || 0; });
+        return { label: dk.slice(5), value: round1(sumParas) };
+      });
+      const attChartItems = recentDates.map(dk => {
+        const dayObj = state.dailyRecords[dk] || {};
+        let p = 0, tot = 0;
+        Object.values(dayObj).forEach(r => {
+          tot++;
+          if (r.attendance === 'present' || r.attendance === 'late') p++;
+        });
+        return { label: dk.slice(5), value: tot ? Math.round((p / tot) * 100) : 0 };
+      });
+
+      return `
+        <div class="space-y-4">
+          <!-- KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="card p-4 space-y-1">
+              <div class="text-xs text-[var(--muted-foreground)]">کل فعال طلبہ</div>
+              <div class="text-2xl font-bold num">${activeStudents.length}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">حفظ ${hifzCount} • ناظرہ ${nazraCount} • قاعدہ ${qaidaCount}</div>
+            </div>
+            <div class="card p-4 space-y-1">
+              <div class="text-xs text-[var(--muted-foreground)]">آج کی حاضری (${todayKey})</div>
+              <div class="text-2xl font-bold num" style="color:var(--success)">${tPresent} <span class="text-sm font-normal text-[var(--muted-foreground)]">/ ${activeStudents.length}</span></div>
+              <div class="text-xs text-[var(--muted-foreground)]">غیر حاضر: ${tAbsent} • رخصت: ${tLeave}</div>
+            </div>
+            <div class="card p-4 space-y-1">
+              <div class="text-xs text-[var(--muted-foreground)]">آج سنائے گئے سپارے (منزل)</div>
+              <div class="text-2xl font-bold num" style="color:var(--primary)">${round1(tParas)}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">تمام طلبہ کی مجموعی منزل</div>
+            </div>
+            <div class="card p-4 space-y-1">
+              <div class="text-xs text-[var(--muted-foreground)]">فیس وصولی (${formatMonthLabel(mk)})</div>
+              <div class="text-xl sm:text-2xl font-bold num" style="color:var(--chart-2)">${formatRs(feeCollected)}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">بقایا: ${formatRs(feeBalance)}</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="card p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-sm">فوری کام</div>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-primary btn-sm" onclick="switchTab('daily')">آج کا روزانہ ریکارڈ اور حاضری</button>
+              <button class="btn btn-secondary btn-sm" onclick="switchTab('fees')">فیس وصولی</button>
+              <button class="btn btn-outline btn-sm" onclick="switchTab('monthly')">ماہانہ رپورٹ دیکھیں</button>
+              <button class="btn btn-outline btn-sm" onclick="switchTab('annual')">سالانہ ریکارڈ</button>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="card p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold text-sm">گزشتہ دنوں میں سنائے گئے کل سپارے (منزل)</h2>
+                <span class="badge badge-primary">منزل</span>
+              </div>
+              ${chartItems.length ? renderBarChartSVG(chartItems, { color: 'var(--chart-1)', suffix: ' سپارے' }) : '<p class="text-xs text-[var(--muted-foreground)] py-8 text-center">ابھی کوئی روزانہ ریکارڈ موجود نہیں</p>'}
+            </div>
+            <div class="card p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold text-sm">گزشتہ دنوں کی حاضری کا تناسب (%)</h2>
+                <span class="badge badge-success">حاضری</span>
+              </div>
+              ${attChartItems.length ? renderBarChartSVG(attChartItems, { color: 'var(--chart-2)', suffix: '%' }) : '<p class="text-xs text-[var(--muted-foreground)] py-8 text-center">ابھی کوئی حاضری ریکارڈ موجود نہیں</p>'}
+            </div>
+          </div>
+
+          <!-- Bottom: Student quick snapshot + Alerts -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="card p-4 lg:col-span-2 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold text-sm">طلبہ کی تعلیمی صورتحال (اس ماہ)</h2>
+                <button class="text-xs font-semibold hover:underline" style="color:var(--link)" onclick="switchTab('students')">سب دیکھیں ←</button>
+              </div>
+              <div class="table-wrap">
+                <table class="text-xs sm:text-sm min-w-[540px]">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-right">
+                      <th class="py-2 px-2">طالب علم</th>
+                      <th class="py-2 px-2">شعبہ</th>
+                      <th class="py-2 px-2">موجودہ مقام</th>
+                      <th class="py-2 px-2">حاضری</th>
+                      <th class="py-2 px-2">سپارے (ماہ)</th>
+                      <th class="py-2 px-2">فیس</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${activeStudents.slice(0, 8).map(s => {
+                      const ms = computeMonthStats(mk, s.id);
+                      const fr = getFeeRecord(mk, s.id);
+                      return `
+                        <tr class="border-b border-[var(--card-border)] hover:bg-[var(--secondary)] cursor-pointer" onclick="openStudentProfile('${s.id}')">
+                          <td class="py-2 px-2 font-semibold">${escapeHtml(s.name)}</td>
+                          <td class="py-2 px-2"><span class="badge badge-muted">${escapeHtml(s.dept)}</span></td>
+                          <td class="py-2 px-2 text-xs">${escapeHtml(s.currentSurah || `سپارہ ${s.currentPara}`)}</td>
+                          <td class="py-2 px-2 num font-semibold">${ms.attPct}%</td>
+                          <td class="py-2 px-2 num font-semibold">${ms.totalParas}</td>
+                          <td class="py-2 px-2">${getFeeStatusBadge(fr.status)}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card p-4 space-y-3">
+              <h2 class="font-bold text-sm">توجہ طلب امور</h2>
+              ${alerts.length ? `
+                <div class="space-y-2">
+                  ${alerts.slice(0, 6).map(a => `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)]" onclick="openStudentProfile('${a.id}')">
+                      <div class="min-w-0">
+                        <div class="font-semibold text-xs truncate">${escapeHtml(a.name)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(a.text)}</div>
+                      </div>
+                      <span class="badge badge-${a.type}">دیکھیں</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : '<p class="text-xs text-[var(--muted-foreground)] py-6 text-center">الحمد للہ! کوئی خاص توجہ طلب معاملہ نہیں۔</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // View: Daily Record & Attendance
+    // =========================================================================
+    function renderDaily() {
+      const dateKey = ui.dailyDate;
+      if (!state.dailyRecords[dateKey]) state.dailyRecords[dateKey] = {};
+      const dayMap = state.dailyRecords[dateKey];
+
+      const students = state.students.filter(s => s.status === 'فعال' && (ui.dailyDept === 'all' || s.dept === ui.dailyDept));
+
+      let pCnt = 0, aCnt = 0, lCnt = 0, totParas = 0, totLines = 0;
+      students.forEach(s => {
+        const r = dayMap[s.id];
+        if (!r) return;
+        if (r.attendance === 'present' || r.attendance === 'late') pCnt++;
+        else if (r.attendance === 'absent') aCnt++;
+        else if (r.attendance === 'leave') lCnt++;
+        totParas += Number(r.manzilParas) || 0;
+        totLines += Number(r.sabaqLines) || 0;
+      });
+
+      return `
+        <div class="space-y-4">
+          <div class="card p-4 flex flex-wrap items-end justify-between gap-3">
+            <div class="flex flex-wrap items-end gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">تاریخ منتخب کریں</label>
+                <div class="flex items-center gap-1.5">
+                  <input type="date" id="dailyDateInput" value="${dateKey}" onchange="ui.dailyDate=this.value;render();" class="num" />
+                  <button class="btn btn-outline btn-sm" onclick="ui.dailyDate=getTodayISO();render();">آج</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">شعبہ فلٹر</label>
+                <select onchange="ui.dailyDept=this.value;render();">
+                  <option value="all" ${ui.dailyDept === 'all' ? 'selected' : ''}>تمام شعبے</option>
+                  ${DEPTS.map(d => `<option value="${d}" ${ui.dailyDept === d ? 'selected' : ''}>${d}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="no-print flex flex-wrap gap-2">
+              <button class="btn btn-secondary btn-sm" onclick="markAllPresent()">سب حاضر کریں</button>
+              <button class="btn btn-outline btn-sm" onclick="printReport('روزانہ تعلیمی و حاضری رپورٹ - ${dateKey}')">پرنٹ کریں</button>
+              <button class="btn btn-primary btn-sm" onclick="saveDailyExplicit()">ریکارڈ محفوظ کریں</button>
+            </div>
+          </div>
+
+          <!-- Daily Summary Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div class="card p-3 text-center">
+              <div class="text-xs text-[var(--muted-foreground)]">حاضر</div>
+              <div class="text-lg font-bold num" style="color:var(--success)">${pCnt}</div>
+            </div>
+            <div class="card p-3 text-center">
+              <div class="text-xs text-[var(--muted-foreground)]">غیر حاضر</div>
+              <div class="text-lg font-bold num" style="color:var(--error)">${aCnt}</div>
+            </div>
+            <div class="card p-3 text-center">
+              <div class="text-xs text-[var(--muted-foreground)]">رخصت</div>
+              <div class="text-lg font-bold num" style="color:var(--warning)">${lCnt}</div>
+            </div>
+            <div class="card p-3 text-center">
+              <div class="text-xs text-[var(--muted-foreground)]">کل سطریں (سبق)</div>
+              <div class="text-lg font-bold num">${totLines}</div>
+            </div>
+            <div class="card p-3 text-center col-span-2 sm:col-span-1">
+              <div class="text-xs text-[var(--muted-foreground)]">آج کل سپارے (منزل)</div>
+              <div class="text-lg font-bold num" style="color:var(--primary)">${round1(totParas)}</div>
+            </div>
+          </div>
+
+          <!-- Daily Entry Table -->
+          <div class="card p-0 overflow-hidden">
+            <div class="table-wrap">
+              <table class="text-xs min-w-[1040px]">
+                <thead class="bg-[var(--secondary)] text-[var(--muted-foreground)]">
+                  <tr class="text-right">
+                    <th class="py-2.5 px-2.5 w-36">طالب علم</th>
+                    <th class="py-2.5 px-2 w-40">حاضری</th>
+                    <th class="py-2.5 px-2">سبق (کہاں سے کہاں تک)</th>
+                    <th class="py-2.5 px-2 w-24">مقدار (سطریں)</th>
+                    <th class="py-2.5 px-2">سبقی تفصیل</th>
+                    <th class="py-2.5 px-2 w-28">سبقی کیفیت</th>
+                    <th class="py-2.5 px-2">منزل (کون سے سپارے)</th>
+                    <th class="py-2.5 px-2 w-24">کتنے سپارے سنائے</th>
+                    <th class="py-2.5 px-2 w-28">مجموعی معیار</th>
+                    <th class="py-2.5 px-2">نوٹ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${students.map(s => {
+                    const r = dayMap[s.id] || {
+                      attendance: 'present', sabaq: '', sabaqLines: 0,
+                      sabqi: '', sabqiQuality: 'اچھا',
+                      manzilDesc: '', manzilParas: 0, grade: 'اچھا', note: ''
+                    };
+                    return `
+                      <tr class="border-t border-[var(--card-border)]">
+                        <td class="py-2.5 px-2.5">
+                          <div class="font-bold text-sm cursor-pointer hover:underline" onclick="openStudentProfile('${s.id}')">${escapeHtml(s.name)}</div>
+                          <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.dept)} • #${escapeHtml(s.rollNo)}</div>
+                        </td>
+                        <td class="py-2 px-2">
+                          <div class="flex items-center gap-1 flex-wrap">
+                            ${Object.entries(ATT_MAP).map(([k, v]) => `
+                              <button class="att-btn ${r.attendance === k ? v.btn : ''}" title="${v.label}" onclick="updateDailyField('${s.id}','attendance','${k}', true)">${v.short}</button>
+                            `).join('')}
+                          </div>
+                        </td>
+                        <td class="py-2 px-2">
+                          <input type="text" class="w-full min-w-[130px]" placeholder="مثال: سپارہ 12 ص 4" value="${escapeHtml(r.sabaq)}" onchange="updateDailyField('${s.id}','sabaq',this.value)" />
+                        </td>
+                        <td class="py-2 px-2">
+                          <input type="number" min="0" step="1" class="w-20 num" value="${r.sabaqLines ?? 0}" onchange="updateDailyField('${s.id}','sabaqLines',Number(this.value)||0, true)" />
+                        </td>
+                        <td class="py-2 px-2">
+                          <input type="text" class="w-full min-w-[110px]" placeholder="گزشتہ صفحہ" value="${escapeHtml(r.sabqi)}" onchange="updateDailyField('${s.id}','sabqi',this.value)" />
+                        </td>
+                        <td class="py-2 px-2">
+                          <select class="w-full" onchange="updateDailyField('${s.id}','sabqiQuality',this.value)">
+                            ${QUALITY_OPTIONS.map(q => `<option value="${q}" ${r.sabqiQuality === q ? 'selected' : ''}>${q}</option>`).join('')}
+                          </select>
+                        </td>
+                        <td class="py-2 px-2">
+                          <input type="text" class="w-full min-w-[110px]" placeholder="مثال: سپارہ 1 تا 2" value="${escapeHtml(r.manzilDesc)}" onchange="updateDailyField('${s.id}','manzilDesc',this.value)" />
+                        </td>
+                        <td class="py-2 px-2">
+                          <input type="number" min="0" max="30" step="0.25" class="w-20 num" value="${r.manzilParas ?? 0}" onchange="updateDailyField('${s.id}','manzilParas',Number(this.value)||0, true)" />
+                        </td>
+                        <td class="py-2 px-2">
+                          <select class="w-full" onchange="updateDailyField('${s.id}','grade',this.value)">
+                            ${QUALITY_OPTIONS.map(q => `<option value="${q}" ${r.grade === q ? 'selected' : ''}>${q}</option>`).join('')}
+                          </select>
+                        </td>
+                        <td class="py-2 px-2">
+                          <input type="text" class="w-full min-w-[100px]" placeholder="کیفیت/نوٹ" value="${escapeHtml(r.note)}" onchange="updateDailyField('${s.id}','note',this.value)" />
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                  ${students.length === 0 ? '<tr><td colspan="10" class="py-10 text-center text-[var(--muted-foreground)]">کوئی فعال طالب علم موجود نہیں۔ پہلے طالب علم شامل کریں۔</td></tr>' : ''}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="no-print text-xs text-[var(--muted-foreground)]">حاضری بٹن کی وضاحت: <strong>ح</strong> = حاضر، <strong>غ</strong> = غیر حاضر، <strong>ر</strong> = رخصت، <strong>ت</strong> = تاخیر۔ ہر تبدیلی خودکار طور پر محفوظ ہو جاتی ہے۔</p>
+        </div>
+      `;
+    }
+
+    function updateDailyField(studentId, field, value, reRender = false) {
+      const dk = ui.dailyDate;
+      if (!state.dailyRecords[dk]) state.dailyRecords[dk] = {};
+      if (!state.dailyRecords[dk][studentId]) {
+        state.dailyRecords[dk][studentId] = {
+          attendance: 'present', sabaq: '', sabaqLines: 0,
+          sabqi: '', sabqiQuality: 'اچھا',
+          manzilDesc: '', manzilParas: 0, grade: 'اچھا', note: ''
+        };
+      }
+      state.dailyRecords[dk][studentId][field] = value;
+      if (field === 'attendance' && (value === 'absent' || value === 'leave')) {
+        state.dailyRecords[dk][studentId].sabaqLines = 0;
+        state.dailyRecords[dk][studentId].manzilParas = 0;
+        state.dailyRecords[dk][studentId].sabqiQuality = 'نہیں سنایا';
+        state.dailyRecords[dk][studentId].grade = 'نہیں سنایا';
+      }
+      saveState();
+      if (reRender) render();
+    }
+
+    function markAllPresent() {
+      const dk = ui.dailyDate;
+      if (!state.dailyRecords[dk]) state.dailyRecords[dk] = {};
+      state.students.filter(s => s.status === 'فعال' && (ui.dailyDept === 'all' || s.dept === ui.dailyDept)).forEach(s => {
+        if (!state.dailyRecords[dk][s.id]) {
+          state.dailyRecords[dk][s.id] = {
+            attendance: 'present', sabaq: '', sabaqLines: 0,
+            sabqi: '', sabqiQuality: 'اچھا',
+            manzilDesc: '', manzilParas: 0, grade: 'اچھا', note: ''
+          };
+        } else {
+          state.dailyRecords[dk][s.id].attendance = 'present';
+        }
+      });
+      saveState();
+      render();
+      showToast('تمام طلبہ کو حاضر کر دیا گیا');
+    }
+
+    function saveDailyExplicit() {
+      saveState();
+      showToast(`تاریخ ${ui.dailyDate} کا روزانہ ریکارڈ محفوظ ہو گیا`);
+    }
+
+    // =========================================================================
+    // View: Students Directory & Profile
+    // =========================================================================
+    function renderStudents() {
+      if (ui.selectedStudentId) return renderStudentProfile(ui.selectedStudentId);
+
+      const q = ui.studentSearch.trim().toLowerCase();
+      const filtered = state.students.filter(s => {
+        if (ui.studentDept !== 'all' && s.dept !== ui.studentDept) return false;
+        if (ui.studentStatus !== 'all' && s.status !== ui.studentStatus) return false;
+        if (q) {
+          const hay = `${s.name} ${s.fatherName} ${s.rollNo} ${s.phone} ${s.ustad}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      return `
+        <div class="space-y-4">
+          <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+              <input type="text" placeholder="نام، ولدیت یا داخلہ نمبر تلاش کریں..." class="flex-1 min-w-[180px]" value="${escapeHtml(ui.studentSearch)}" oninput="ui.studentSearch=this.value;renderStudentsTableOnly();" />
+              <select onchange="ui.studentDept=this.value;render();">
+                <option value="all" ${ui.studentDept === 'all' ? 'selected' : ''}>تمام شعبے</option>
+                ${DEPTS.map(d => `<option value="${d}" ${ui.studentDept === d ? 'selected' : ''}>${d}</option>`).join('')}
+              </select>
+              <select onchange="ui.studentStatus=this.value;render();">
+                <option value="all" ${ui.studentStatus === 'all' ? 'selected' : ''}>سب اسٹیٹس</option>
+                <option value="فعال" ${ui.studentStatus === 'فعال' ? 'selected' : ''}>فعال</option>
+                <option value="رخصت" ${ui.studentStatus === 'رخصت' ? 'selected' : ''}>طویل رخصت</option>
+                <option value="فارغ" ${ui.studentStatus === 'فارغ' ? 'selected' : ''}>فارغ التحصیل</option>
+              </select>
+            </div>
+            <div class="flex gap-2">
+              <button class="btn btn-outline btn-sm" onclick="printReport('فہرست طلبہ')">پرنٹ</button>
+              <button class="btn btn-primary btn-sm" onclick="openStudentModal()">+ نیا طالب علم</button>
+            </div>
+          </div>
+
+          <div id="studentsTableContainer">${buildStudentsTableHTML(filtered)}</div>
+        </div>
+      `;
+    }
+
+    function buildStudentsTableHTML(list) {
+      const mk = getMonthKey(getTodayISO());
+      return `
+        <div class="card overflow-hidden">
+          <div class="table-wrap">
+            <table class="text-xs sm:text-sm min-w-[820px]">
+              <thead class="bg-[var(--secondary)] text-[var(--muted-foreground)]">
+                <tr class="text-right">
+                  <th class="py-2.5 px-3">داخلہ #</th>
+                  <th class="py-2.5 px-3">نام طالب علم / ولدیت</th>
+                  <th class="py-2.5 px-3">شعبہ / استاذ</th>
+                  <th class="py-2.5 px-3">موجودہ سبق / سپارہ</th>
+                  <th class="py-2.5 px-3">مکمل سپارے</th>
+                  <th class="py-2.5 px-3">ماہانہ فیس</th>
+                  <th class="py-2.5 px-3">اسٹیٹس</th>
+                  <th class="py-2.5 px-3 no-print">کارروائی</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(s => {
+                  const done = countCompletedParas(s);
+                  const fr = getFeeRecord(mk, s.id);
+                  return `
+                    <tr class="border-t border-[var(--card-border)] hover:bg-[var(--secondary)]">
+                      <td class="py-2.5 px-3 num font-bold">${escapeHtml(s.rollNo)}</td>
+                      <td class="py-2.5 px-3 cursor-pointer" onclick="openStudentProfile('${s.id}')">
+                        <div class="font-bold hover:underline" style="color:var(--link)">${escapeHtml(s.name)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">ولد: ${escapeHtml(s.fatherName)} ${s.phone ? `• <span class="num">${escapeHtml(s.phone)}</span>` : ''}</div>
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <span class="badge badge-primary">${escapeHtml(s.dept)}</span>
+                        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(s.ustad || '—')}</div>
+                      </td>
+                      <td class="py-2.5 px-3 text-xs">${escapeHtml(s.currentSurah || `سپارہ ${s.currentPara}`)}</td>
+                      <td class="py-2.5 px-3">
+                        <div class="flex items-center gap-2">
+                          <div class="w-16 h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                            <div class="h-full" style="width:${Math.round((done / 30) * 100)}%;background:var(--success)"></div>
+                          </div>
+                          <span class="num font-semibold text-xs">${done}/30</span>
+                        </div>
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <div class="num font-semibold text-xs">${formatRs(s.monthlyFee)}</div>
+                        <div class="mt-0.5">${getFeeStatusBadge(fr.status)}</div>
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <span class="badge ${s.status === 'فعال' ? 'badge-success' : s.status === 'فارغ' ? 'badge-primary' : 'badge-warning'}">${escapeHtml(s.status)}</span>
+                      </td>
+                      <td class="py-2.5 px-3 no-print">
+                        <div class="flex items-center gap-1">
+                          <button class="btn btn-secondary btn-sm" onclick="openStudentProfile('${s.id}')">پروفائل</button>
+                          <button class="btn btn-outline btn-sm" onclick="openStudentModal('${s.id}')">ترمیم</button>
+                          <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">حذف</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+                ${list.length === 0 ? '<tr><td colspan="8" class="py-10 text-center text-[var(--muted-foreground)]">کوئی طالب علم نہیں ملا۔</td></tr>' : ''}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudentsTableOnly() {
+      const q = ui.studentSearch.trim().toLowerCase();
+      const filtered = state.students.filter(s => {
+        if (ui.studentDept !== 'all' && s.dept !== ui.studentDept) return false;
+        if (ui.studentStatus !== 'all' && s.status !== ui.studentStatus) return false;
+        if (q) {
+          const hay = `${s.name} ${s.fatherName} ${s.rollNo} ${s.phone} ${s.ustad}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const el = document.getElementById('studentsTableContainer');
+      if (el) el.innerHTML = buildStudentsTableHTML(filtered);
+    }
+
+    function openStudentProfile(id) {
+      ui.selectedStudentId = id;
+      switchTab('students', true);
+    }
+
+    function renderStudentProfile(studentId) {
+      const s = getStudentById(studentId);
+      if (!s) {
+        ui.selectedStudentId = null;
+        return renderStudents();
+      }
+      if (!Array.isArray(s.paras) || s.paras.length !== 30) s.paras = Array(30).fill('todo');
+
+      const curMonth = getMonthKey(getTodayISO());
+      const curYear = curMonth.slice(0, 4);
+      const ms = computeMonthStats(curMonth, s.id);
+      const an = computeAnnualStats(curYear, s.id);
+      const fr = getFeeRecord(curMonth, s.id);
+      const doneParas = countCompletedParas(s);
+
+      // Recent 12 daily entries
+      const recentDates = Object.keys(state.dailyRecords)
+        .filter(d => state.dailyRecords[d]?.[s.id])
+        .sort()
+        .reverse()
+        .slice(0, 12);
+
+      return `
+        <div class="space-y-4">
+          <div class="no-print flex flex-wrap items-center justify-between gap-2">
+            <button class="btn btn-outline btn-sm" onclick="ui.selectedStudentId=null;render();">← فہرست طلبہ پر واپس</button>
+            <div class="flex gap-2">
+              <button class="btn btn-secondary btn-sm" onclick="openStudentModal('${s.id}')">معلومات میں ترمیم</button>
+              <button class="btn btn-primary btn-sm" onclick="printReport('طالب علم تعلیمی پروفائل - ${escapeHtml(s.name)}')">رپورٹ پرنٹ کریں</button>
+            </div>
+          </div>
+
+          <!-- Header Card -->
+          <div class="card p-5 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+            <div class="md:col-span-2 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-xl font-bold">${escapeHtml(s.name)}</h2>
+                <span class="badge badge-primary">${escapeHtml(s.dept)}</span>
+                <span class="badge ${s.status === 'فعال' ? 'badge-success' : 'badge-warning'}">${escapeHtml(s.status)}</span>
+              </div>
+              <p class="text-sm text-[var(--muted-foreground)]">ولدیت: ${escapeHtml(s.fatherName)} &nbsp;|&nbsp; داخلہ نمبر: <span class="num font-semibold">${escapeHtml(s.rollNo)}</span> &nbsp;|&nbsp; استاذ: ${escapeHtml(s.ustad || '—')}</p>
+              <p class="text-xs text-[var(--muted-foreground)]">فون: <span class="num">${escapeHtml(s.phone || '—')}</span> &nbsp;|&nbsp; داخلہ تاریخ: <span class="num">${escapeHtml(s.admissionDate || '—')}</span> &nbsp;|&nbsp; پتہ: ${escapeHtml(s.address || '—')}</p>
+              ${s.targetDesc ? `<p class="text-xs"><strong>ہدف:</strong> ${escapeHtml(s.targetDesc)}</p>` : ''}
+              ${s.notes ? `<p class="text-xs text-[var(--muted-foreground)]"><strong>نوٹ:</strong> ${escapeHtml(s.notes)}</p>` : ''}
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">مکمل سپارے</div>
+                <div class="text-xl font-bold num" style="color:var(--success)">${doneParas}/30</div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">سالانہ حاضری</div>
+                <div class="text-xl font-bold num">${an.attPct}%</div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">اس ماہ منزل</div>
+                <div class="text-xl font-bold num" style="color:var(--primary)">${ms.totalParas} سپارے</div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">اس ماہ فیس</div>
+                <div class="mt-1">${getFeeStatusBadge(fr.status)}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 30-Para Tracker -->
+          <div class="card p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-sm">30 سپاروں کا تعلیمی ٹریکر</h3>
+                <p class="text-xs text-[var(--muted-foreground)] no-print">کسی بھی سپارے پر کلک کر کے حالت تبدیل کریں: باقی ← جاری ← مکمل</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="badge badge-success">مکمل: ${doneParas}</span>
+                <span class="badge badge-warning">جاری: ${s.paras.filter(p => p === 'current').length}</span>
+                <span class="badge badge-muted">باقی: ${s.paras.filter(p => p === 'todo').length}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+              ${s.paras.map((st, idx) => `
+                <div class="para-cell ${st === 'done' ? 'para-done' : st === 'current' ? 'para-current' : 'para-todo'}" onclick="cyclePara('${s.id}', ${idx})">
+                  <div class="text-xs font-bold num">سپارہ ${idx + 1}</div>
+                  <div class="text-xs">${st === 'done' ? 'مکمل' : st === 'current' ? 'جاری' : 'باقی'}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Current Month Range Summary -->
+          <div class="card p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">اس ماہ کہاں سے شروع کیا</div>
+              <div class="font-bold mt-1">${escapeHtml(ms.rangeStart)}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">کہاں تک پڑھا</div>
+              <div class="font-bold mt-1">${escapeHtml(ms.rangeEnd)}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">ماہانہ مقدار خواندگی</div>
+              <div class="font-bold num mt-1">${ms.totalLines} سطریں</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">سالانہ کل منزل</div>
+              <div class="font-bold num mt-1">${an.totalParas} سپارے</div>
+            </div>
+          </div>
+
+          <!-- Recent Daily Entries -->
+          <div class="card p-4 space-y-3">
+            <h3 class="font-bold text-sm">حالیہ روزانہ ریکارڈ (سبق، سبقی، منزل اور حاضری)</h3>
+            <div class="table-wrap">
+              <table class="text-xs min-w-[700px]">
+                <thead class="bg-[var(--secondary)] text-[var(--muted-foreground)]">
+                  <tr class="text-right">
+                    <th class="py-2 px-2">تاریخ</th>
+                    <th class="py-2 px-2">حاضری</th>
+                    <th class="py-2 px-2">سبق</th>
+                    <th class="py-2 px-2">سطریں</th>
+                    <th class="py-2 px-2">سبقی</th>
+                    <th class="py-2 px-2">منزل</th>
+                    <th class="py-2 px-2">سپارے</th>
+                    <th class="py-2 px-2">معیار</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${recentDates.map(dk => {
+                    const r = state.dailyRecords[dk][s.id];
+                    const att = ATT_MAP[r.attendance] || ATT_MAP.present;
+                    return `
+                      <tr class="border-t border-[var(--card-border)]">
+                        <td class="py-2 px-2 num font-semibold">${dk}</td>
+                        <td class="py-2 px-2"><span class="badge ${att.cls}">${att.label}</span></td>
+                        <td class="py-2 px-2">${escapeHtml(r.sabaq || '—')}</td>
+                        <td class="py-2 px-2 num">${r.sabaqLines || 0}</td>
+                        <td class="py-2 px-2">${escapeHtml(r.sabqi || '—')} (${escapeHtml(r.sabqiQuality || '—')})</td>
+                        <td class="py-2 px-2">${escapeHtml(r.manzilDesc || '—')}</td>
+                        <td class="py-2 px-2 num font-semibold">${r.manzilParas || 0}</td>
+                        <td class="py-2 px-2">${getGradeBadge(r.grade)}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                  ${recentDates.length === 0 ? '<tr><td colspan="8" class="py-6 text-center text-[var(--muted-foreground)]">کوئی روزانہ ریکارڈ دستیاب نہیں۔</td></tr>' : ''}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function cyclePara(studentId, idx) {
+      const s = getStudentById(studentId);
+      if (!s) return;
+      if (!Array.isArray(s.paras) || s.paras.length !== 30) s.paras = Array(30).fill('todo');
+      const cur = s.paras[idx];
+      s.paras[idx] = cur === 'todo' ? 'current' : cur === 'current' ? 'done' : 'todo';
+      if (s.paras[idx] === 'current') s.currentPara = idx + 1;
+      saveState();
+      render();
+    }
+
+    function openStudentModal(editId = null) {
+      const s = editId ? getStudentById(editId) : null;
+      const nextRoll = String(100 + state.students.length + 1);
+      openModal(`
+        <div class="modal-box p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <h3 class="text-base font-bold">${s ? 'طالب علم کے ریکارڈ میں ترمیم' : 'نیا طالب علم داخل کریں'}</h3>
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">بند کریں</button>
+          </div>
+          <form onsubmit="saveStudentForm(event, '${editId || ''}')" class="space-y-3 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">نام طالب علم *</label>
+                <input name="name" required class="w-full" value="${escapeHtml(s?.name || '')}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">ولدیت (والد کا نام) *</label>
+                <input name="fatherName" required class="w-full" value="${escapeHtml(s?.fatherName || '')}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">داخلہ نمبر</label>
+                <input name="rollNo" class="w-full num" value="${escapeHtml(s?.rollNo || nextRoll)}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">شعبہ</label>
+                <select name="dept" class="w-full">
+                  ${DEPTS.map(d => `<option value="${d}" ${(s?.dept || 'حفظ') === d ? 'selected' : ''}>${d}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">استاذ / معلمہ کا نام</label>
+                <input name="ustad" class="w-full" value="${escapeHtml(s?.ustad || '')}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">والد کا فون نمبر</label>
+                <input name="phone" class="w-full num" placeholder="0300-0000000" value="${escapeHtml(s?.phone || '')}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">ماہانہ فیس (روپے)</label>
+                <input name="monthlyFee" type="number" min="0" class="w-full num" value="${s?.monthlyFee ?? 1500}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">داخلہ کی تاریخ</label>
+                <input name="admissionDate" type="date" class="w-full num" value="${escapeHtml(s?.admissionDate || getTodayISO())}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">موجودہ سپارہ نمبر (1 تا 30)</label>
+                <input name="currentPara" type="number" min="1" max="30" class="w-full num" value="${s?.currentPara || 1}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">اسٹیٹس</label>
+                <select name="status" class="w-full">
+                  <option value="فعال" ${(s?.status || 'فعال') === 'فعال' ? 'selected' : ''}>فعال</option>
+                  <option value="رخصت" ${s?.status === 'رخصت' ? 'selected' : ''}>طویل رخصت</option>
+                  <option value="فارغ" ${s?.status === 'فارغ' ? 'selected' : ''}>فارغ التحصیل</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">موجودہ سپارہ / سورت / تختی</label>
+              <input name="currentSurah" class="w-full" placeholder="مثال: سپارہ 5، النساء" value="${escapeHtml(s?.currentSurah || '')}" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">پتہ</label>
+              <input name="address" class="w-full" value="${escapeHtml(s?.address || '')}" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">تعلیمی ہدف</label>
+              <input name="targetDesc" class="w-full" placeholder="مثال: اس سال 10 سپارے مکمل کرنا" value="${escapeHtml(s?.targetDesc || '')}" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">اضافی نوٹس</label>
+              <textarea name="notes" rows="2" class="w-full">${escapeHtml(s?.notes || '')}</textarea>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">منسوخ</button>
+              <button type="submit" class="btn btn-primary btn-sm">${s ? 'تبدیلیاں محفوظ کریں' : 'طالب علم شامل کریں'}</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveStudentForm(e, editId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const curPara = Math.max(1, Math.min(30, Number(fd.get('currentPara')) || 1));
+      const payload = {
+        rollNo: fd.get('rollNo').trim() || String(state.students.length + 1),
+        name: fd.get('name').trim(),
+        fatherName: fd.get('fatherName').trim(),
+        dept: fd.get('dept'),
+        ustad: fd.get('ustad').trim(),
+        phone: fd.get('phone').trim(),
+        monthlyFee: Math.max(0, Number(fd.get('monthlyFee')) || 0),
+        admissionDate: fd.get('admissionDate') || getTodayISO(),
+        currentPara: curPara,
+        currentSurah: fd.get('currentSurah').trim(),
+        status: fd.get('status'),
+        address: fd.get('address').trim(),
+        targetDesc: fd.get('targetDesc').trim(),
+        notes: fd.get('notes').trim()
+      };
+
+      if (editId) {
+        const s = getStudentById(editId);
+        if (s) Object.assign(s, payload);
+        showToast('طالب علم کا ریکارڈ اپ ڈیٹ ہو گیا');
+      } else {
+        const paras = Array(30).fill('todo');
+        for (let i = 0; i < curPara - 1; i++) paras[i] = 'done';
+        paras[curPara - 1] = 'current';
+        state.students.push({ id: uid('st'), ...payload, paras });
+        showToast('نیا طالب علم کامیابی سے شامل ہو گیا');
+      }
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function deleteStudent(id) {
+      const s = getStudentById(id);
+      if (!s) return;
+      confirmAction('طالب علم حذف کریں؟', `کیا آپ واقعی "${s.name}" کا ریکارڈ حذف کرنا چاہتے ہیں؟ یہ عمل واپس نہیں ہو سکے گا۔`, () => {
+        state.students = state.students.filter(st => st.id !== id);
+        if (ui.selectedStudentId === id) ui.selectedStudentId = null;
+        saveState();
+        render();
+        showToast('طالب علم حذف کر دیا گیا', 'warning');
+      });
+    }
+
+    // =========================================================================
+    // View: Fee Records
+    // =========================================================================
+    function renderFees() {
+      const mk = ui.feeMonth;
+      const students = state.students.filter(s => (ui.feeDept === 'all' || s.dept === ui.feeDept));
+
+      let totalDue = 0, totalPaid = 0, totalBalance = 0, totalDiscount = 0;
+      const rows = students.map(s => {
+        const fr = getFeeRecord(mk, s.id);
+        totalDue += fr.due;
+        totalPaid += fr.paid;
+        totalBalance += fr.balance;
+        totalDiscount += fr.discount;
+        return { student: s, fee: fr };
+      }).filter(item => ui.feeStatus === 'all' || item.fee.status === ui.feeStatus);
+
+      return `
+        <div class="space-y-4">
+          <div class="card p-4 flex flex-wrap items-end justify-between gap-3">
+            <div class="flex flex-wrap items-end gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">مہینہ منتخب کریں</label>
+                <input type="month" value="${mk}" onchange="ui.feeMonth=this.value;render();" class="num" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">شعبہ</label>
+                <select onchange="ui.feeDept=this.value;render();">
+                  <option value="all" ${ui.feeDept === 'all' ? 'selected' : ''}>تمام شعبے</option>
+                  ${DEPTS.map(d => `<option value="${d}" ${ui.feeDept === d ? 'selected' : ''}>${d}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">فیس اسٹیٹس</label>
+                <select onchange="ui.feeStatus=this.value;render();">
+                  <option value="all" ${ui.feeStatus === 'all' ? 'selected' : ''}>سب</option>
+                  <option value="paid" ${ui.feeStatus === 'paid' ? 'selected' : ''}>ادا شدہ</option>
+                  <option value="partial" ${ui.feeStatus === 'partial' ? 'selected' : ''}>جزوی ادا</option>
+                  <option value="unpaid" ${ui.feeStatus === 'unpaid' ? 'selected' : ''}>باقی</option>
+                  <option value="exempt" ${ui.feeStatus === 'exempt' ? 'selected' : ''}>معاف / وظیفہ</option>
+                </select>
+              </div>
+            </div>
+            <div class="no-print flex gap-2">
+              <button class="btn btn-outline btn-sm" onclick="printReport('فیس ریکارڈ - ${formatMonthLabel(mk)}')">پرنٹ کریں</button>
+            </div>
+          </div>
+
+          <!-- Fee KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">کل واجب الادا</div>
+              <div class="text-xl font-bold num mt-1">${formatRs(totalDue)}</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">وصول شدہ فیس</div>
+              <div class="text-xl font-bold num mt-1" style="color:var(--success)">${formatRs(totalPaid)}</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">بقایا فیس</div>
+              <div class="text-xl font-bold num mt-1" style="color:var(--error)">${formatRs(totalBalance)}</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">رعایت / معافی</div>
+              <div class="text-xl font-bold num mt-1" style="color:var(--primary)">${formatRs(totalDiscount)}</div>
+            </div>
+          </div>
+
+          <!-- Fee Table -->
+          <div class="card overflow-hidden">
+            <div class="table-wrap">
+              <table class="text-xs sm:text-sm min-w-[860px]">
+                <thead class="bg-[var(--secondary)] text-[var(--muted-foreground)]">
+                  <tr class="text-right">
+                    <th class="py-2.5 px-3">طالب علم</th>
+                    <th class="py-2.5 px-3">مقررہ فیس</th>
+                    <th class="py-2.5 px-3">رعایت</th>
+                    <th class="py-2.5 px-3">واجب الادا</th>
+                    <th class="py-2.5 px-3">ادا شدہ</th>
+                    <th class="py-2.5 px-3">بقایا</th>
+                    <th class="py-2.5 px-3">تاریخ / رسید</th>
+                    <th class="py-2.5 px-3">اسٹیٹس</th>
+                    <th class="py-2.5 px-3 no-print">کارروائی</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(({ student: s, fee: fr }) => `
+                    <tr class="border-t border-[var(--card-border)]">
+                      <td class="py-2.5 px-3">
+                        <div class="font-bold">${escapeHtml(s.name)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.dept)} • #${escapeHtml(s.rollNo)}</div>
+                      </td>
+                      <td class="py-2.5 px-3 num">${formatRs(fr.amount)}</td>
+                      <td class="py-2.5 px-3 num">${formatRs(fr.discount)}</td>
+                      <td class="py-2.5 px-3 num font-semibold">${formatRs(fr.due)}</td>
+                      <td class="py-2.5 px-3 num font-bold" style="color:var(--success)">${formatRs(fr.paid)}</td>
+                      <td class="py-2.5 px-3 num font-bold" style="color:${fr.balance > 0 ? 'var(--error)' : 'var(--muted-foreground)'}">${formatRs(fr.balance)}</td>
+                      <td class="py-2.5 px-3 text-xs">
+                        <div class="num">${escapeHtml(fr.paidDate || '—')}</div>
+                        <div class="text-[var(--muted-foreground)] num">${escapeHtml(fr.receiptNo || '')} ${fr.paid > 0 ? `• ${escapeHtml(fr.method || '')}` : ''}</div>
+                      </td>
+                      <td class="py-2.5 px-3">${getFeeStatusBadge(fr.status)}</td>
+                      <td class="py-2.5 px-3 no-print">
+                        <div class="flex gap-1">
+                          <button class="btn btn-primary btn-sm" onclick="openFeeModal('${s.id}', '${mk}')">${fr.status === 'paid' ? 'ترمیم' : 'وصول کریں'}</button>
+                          ${fr.paid > 0 || fr.status === 'exempt' ? `<button class="btn btn-outline btn-sm" onclick="openReceiptModal('${s.id}', '${mk}')">رسید</button>` : ''}
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                  ${rows.length === 0 ? '<tr><td colspan="9" class="py-8 text-center text-[var(--muted-foreground)]">کوئی ریکارڈ نہیں ملا۔</td></tr>' : ''}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openFeeModal(studentId, monthKey) {
+      const s = getStudentById(studentId);
+      if (!s) return;
+      const fr = getFeeRecord(monthKey, studentId);
+      openModal(`
+        <div class="modal-box max-w-lg p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <div>
+              <h3 class="text-base font-bold">فیس وصولی / اندراج</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.name)} — ${formatMonthLabel(monthKey)}</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">بند کریں</button>
+          </div>
+          <form onsubmit="saveFeeForm(event, '${studentId}', '${monthKey}')" class="space-y-3 text-sm">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">مقررہ ماہانہ فیس</label>
+                <input name="amount" type="number" min="0" class="w-full num" value="${fr.amount}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">رعایت / معافی (روپے)</label>
+                <input name="discount" type="number" min="0" class="w-full num" value="${fr.discount}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">ادا شدہ رقم (روپے)</label>
+                <input name="paid" type="number" min="0" class="w-full num" value="${fr.paid || Math.max(0, fr.amount - fr.discount)}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">ادائیگی کا طریقہ</label>
+                <select name="method" class="w-full">
+                  ${PAY_METHODS.map(m => `<option value="${m}" ${fr.method === m ? 'selected' : ''}>${m}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">ادائیگی کی تاریخ</label>
+                <input name="paidDate" type="date" class="w-full num" value="${fr.paidDate || getTodayISO()}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">اسٹیٹس</label>
+                <select name="status" class="w-full">
+                  <option value="auto">خودکار حساب</option>
+                  <option value="paid" ${fr.status === 'paid' ? 'selected' : ''}>ادا شدہ</option>
+                  <option value="partial" ${fr.status === 'partial' ? 'selected' : ''}>جزوی ادا</option>
+                  <option value="unpaid" ${fr.status === 'unpaid' ? 'selected' : ''}>باقی</option>
+                  <option value="exempt" ${fr.status === 'exempt' ? 'selected' : ''}>معاف / وظیفہ</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">نوٹ</label>
+              <input name="note" class="w-full" placeholder="اختیاری نوٹ یا وظیفہ تفصیل" value="${escapeHtml(fr.note || '')}" />
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">منسوخ</button>
+              <button type="submit" class="btn btn-primary btn-sm">محفوظ کریں اور رسید بنائیں</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveFeeForm(e, studentId, monthKey) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const amount = Math.max(0, Number(fd.get('amount')) || 0);
+      const discount = Math.max(0, Number(fd.get('discount')) || 0);
+      let paid = Math.max(0, Number(fd.get('paid')) || 0);
+      let status = fd.get('status');
+      const due = Math.max(0, amount - discount);
+
+      if (status === 'exempt') {
+        paid = 0;
+      } else if (status === 'auto') {
+        if (due === 0 || paid >= due) status = 'paid';
+        else if (paid > 0) status = 'partial';
+        else status = 'unpaid';
+      }
+
+      if (!state.fees[monthKey]) state.fees[monthKey] = {};
+      const old = state.fees[monthKey][studentId];
+      const receiptNo = old?.receiptNo || (paid > 0 ? `R-${state.receiptSeq++}` : '');
+
+      state.fees[monthKey][studentId] = {
+        amount, discount, paid, status,
+        method: fd.get('method'),
+        paidDate: paid > 0 ? (fd.get('paidDate') || getTodayISO()) : '',
+        receiptNo,
+        note: fd.get('note').trim()
+      };
+      saveState();
+      closeModal();
+      render();
+      showToast('فیس کا ریکارڈ محفوظ ہو گیا');
+    }
+
+    function openReceiptModal(studentId, monthKey) {
+      const s = getStudentById(studentId);
+      const fr = getFeeRecord(monthKey, studentId);
+      if (!s) return;
+      openModal(`
+        <div class="modal-box max-w-md p-6 space-y-4">
+          <div class="text-center border-b border-[var(--border)] pb-3">
+            <h3 class="text-lg font-bold">${escapeHtml(state.settings.madrasaName)}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(state.settings.address)} ${state.settings.phone ? `• ${escapeHtml(state.settings.phone)}` : ''}</p>
+            <div class="inline-block mt-2 badge badge-primary">فیس وصولی رسید</div>
+          </div>
+          <div class="text-sm space-y-2">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">رسید نمبر:</span><strong class="num">${escapeHtml(fr.receiptNo || '—')}</strong></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">نام طالب علم:</span><strong>${escapeHtml(s.name)} ولد ${escapeHtml(s.fatherName)}</strong></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">داخلہ نمبر / شعبہ:</span><span><span class="num">${escapeHtml(s.rollNo)}</span> / ${escapeHtml(s.dept)}</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">مہینہ:</span><strong>${formatMonthLabel(monthKey)}</strong></div>
+            <hr class="border-[var(--border)]" />
+            <div class="flex justify-between"><span>مقررہ فیس:</span><span class="num">${formatRs(fr.amount)}</span></div>
+            <div class="flex justify-between"><span>رعایت:</span><span class="num">${formatRs(fr.discount)}</span></div>
+            <div class="flex justify-between font-bold"><span>وصول شدہ رقم:</span><span class="num" style="color:var(--success)">${formatRs(fr.paid)}</span></div>
+            <div class="flex justify-between"><span>بقایا رقم:</span><span class="num">${formatRs(fr.balance)}</span></div>
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]"><span>تاریخ / طریقہ:</span><span><span class="num">${escapeHtml(fr.paidDate || '—')}</span> (${escapeHtml(fr.method || '—')})</span></div>
+            ${fr.note ? `<div class="text-xs text-[var(--muted-foreground)]"><strong>نوٹ:</strong> ${escapeHtml(fr.note)}</div>` : ''}
+          </div>
+          <div class="pt-4 border-t border-dashed border-[var(--border)] flex justify-between text-xs text-[var(--muted-foreground)]">
+            <span>دستخط وصول کنندہ</span>
+            <span>مہر مدرسہ</span>
+          </div>
+          <div class="no-print flex justify-end gap-2 pt-2">
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">بند کریں</button>
+            <button class="btn btn-primary btn-sm" onclick="window.print()">پرنٹ کریں</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // View: Monthly Report
+    // =========================================================================
+    function renderMonthly() {
+      const mk = ui.monthlyMonth;
+      const students = state.students.filter(s => {
+        if (ui.monthlyDept !== 'all' && s.dept !== ui.monthlyDept) return false;
+        if (ui.monthlyStudentId !== 'all' && s.id !== ui.monthlyStudentId) return false;
+        return true;
+      });
+
+      const statsList = students.map(s => ({ student: s, ms: computeMonthStats(mk, s.id), fr: getFeeRecord(mk, s.id) }));
+      const totalParasAll = round1(statsList.reduce((sum, x) => sum + x.ms.totalParas, 0));
+      const totalLinesAll = statsList.reduce((sum, x) => sum + x.ms.totalLines, 0);
+      const avgAtt = statsList.length ? Math.round(statsList.reduce((s, x) => s + x.ms.attPct, 0) / statsList.length) : 0;
+
+      return `
+        <div class="space-y-4">
+          <div class="card p-4 flex flex-wrap items-end justify-between gap-3">
+            <div class="flex flex-wrap items-end gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">مہینہ منتخب کریں</label>
+                <input type="month" value="${mk}" onchange="ui.monthlyMonth=this.value;render();" class="num" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">شعبہ</label>
+                <select onchange="ui.monthlyDept=this.value;render();">
+                  <option value="all" ${ui.monthlyDept === 'all' ? 'selected' : ''}>تمام شعبے</option>
+                  ${DEPTS.map(d => `<option value="${d}" ${ui.monthlyDept === d ? 'selected' : ''}>${d}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">طالب علم فلٹر</label>
+                <select onchange="ui.monthlyStudentId=this.value;render();">
+                  <option value="all" ${ui.monthlyStudentId === 'all' ? 'selected' : ''}>تمام طلبہ</option>
+                  ${state.students.map(s => `<option value="${s.id}" ${ui.monthlyStudentId === s.id ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.dept)})</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="no-print flex gap-2">
+              <button class="btn btn-primary btn-sm" onclick="printReport('ماہانہ تعلیمی رپورٹ - ${formatMonthLabel(mk)}')">پرنٹ رپورٹ</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">کل مقدار خواندگی (اس ماہ)</div>
+              <div class="text-2xl font-bold num mt-1">${totalLinesAll} <span class="text-sm font-normal text-[var(--muted-foreground)]">سطریں</span></div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">کل سنائے گئے سپارے (منزل)</div>
+              <div class="text-2xl font-bold num mt-1" style="color:var(--primary)">${totalParasAll} <span class="text-sm font-normal text-[var(--muted-foreground)]">سپارے</span></div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">اوسط ماہانہ حاضری</div>
+              <div class="text-2xl font-bold num mt-1" style="color:var(--success)">${avgAtt}%</div>
+            </div>
+          </div>
+
+          <div class="card overflow-hidden">
+            <div class="table-wrap">
+              <table class="text-xs min-w-[1000px]">
+                <thead class="bg-[var(--secondary)] text-[var(--muted-foreground)]">
+                  <tr class="text-right">
+                    <th class="py-2.5 px-3">طالب علم</th>
+                    <th class="py-2.5 px-3">کہاں سے کہاں تک پڑھا</th>
+                    <th class="py-2.5 px-3">مقدار خواندگی</th>
+                    <th class="py-2.5 px-3">سبق / سبقی دن</th>
+                    <th class="py-2.5 px-3">منزل (سپارے)</th>
+                    <th class="py-2.5 px-3">حاضری خلاصہ</th>
+                    <th class="py-2.5 px-3">فیس</th>
+                    <th class="py-2.5 px-3">امتحان نمبر / رائے</th>
+                    <th class="py-2.5 px-3 no-print">ترمیم</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${statsList.map(({ student: s, ms, fr }) => `
+                    <tr class="border-t border-[var(--card-border)]">
+                      <td class="py-2.5 px-3">
+                        <div class="font-bold text-sm cursor-pointer hover:underline" onclick="openStudentProfile('${s.id}')">${escapeHtml(s.name)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.dept)} • #${escapeHtml(s.rollNo)}</div>
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <div><strong>از:</strong> ${escapeHtml(ms.rangeStart)}</div>
+                        <div><strong>تا:</strong> ${escapeHtml(ms.rangeEnd)}</div>
+                      </td>
+                      <td class="py-2.5 px-3 num font-bold">${ms.totalLines} سطریں</td>
+                      <td class="py-2.5 px-3">
+                        <div>سبق: <span class="num font-semibold">${ms.sabaqDays}</span> دن</div>
+                        <div>سبقی: <span class="num font-semibold">${ms.sabqiDays}</span> دن</div>
+                        ${ms.weakDays > 0 ? `<div style="color:var(--error)">کمزور: ${ms.weakDays} دن</div>` : ''}
+                      </td>
+                      <td class="py-2.5 px-3 num font-bold" style="color:var(--primary)">${ms.totalParas} سپارے</td>
+                      <td class="py-2.5 px-3">
+                        <div class="font-bold num">${ms.attPct}%</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">ح:${ms.present + ms.late} غ:${ms.absent} ر:${ms.leave}</div>
+                      </td>
+                      <td class="py-2.5 px-3">${getFeeStatusBadge(fr.status)}</td>
+                      <td class="py-2.5 px-3">
+                        ${ms.hasMarks ? `<div class="font-bold num">${ms.totalMarks}/100</div>` : '<span class="text-[var(--muted-foreground)]">—</span>'}
+                        <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(ms.exam.remarks || '')}</div>
+                      </td>
+                      <td class="py-2.5 px-3 no-print">
+                        <button class="btn btn-secondary btn-sm" onclick="openMonthlyExamModal('${s.id}','${mk}')">رپورٹ/نمبر</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                  ${statsList.length === 0 ? '<tr><td colspan="9" class="py-8 text-center text-[var(--muted-foreground)]">کوئی ڈیٹا موجود نہیں۔</td></tr>' : ''}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="no-print text-xs text-[var(--muted-foreground)]">نوٹ: "کہاں سے کہاں تک پڑھا"، مقدار خواندگی، منزل کے سپارے، اور حاضری روزانہ ریکارڈ سے خودکار حساب کی جاتی ہیں۔ آپ "رپورٹ/نمبر" پر کلک کر کے ماہانہ حد، امتحانی نمبر اور استاذ کا تبصرہ بھی درج کر سکتے ہیں۔</p>
+        </div>
+      `;
+    }
+
+    function openMonthlyExamModal(studentId, monthKey) {
+      const s = getStudentById(studentId);
+      if (!s) return;
+      const ms = computeMonthStats(monthKey, studentId);
+      const ex = ms.exam || {};
+      openModal(`
+        <div class="modal-box max-w-lg p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <div>
+              <h3 class="text-base font-bold">ماہانہ رپورٹ و امتحان نمبر</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.name)} — ${formatMonthLabel(monthKey)}</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">بند کریں</button>
+          </div>
+          <form onsubmit="saveMonthlyExamForm(event, '${studentId}', '${monthKey}')" class="space-y-3 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">کہاں سے شروع کیا (اختیاری تبدیلی)</label>
+                <input name="rangeStartOverride" class="w-full" placeholder="${escapeHtml(ms.rangeStart)}" value="${escapeHtml(ex.rangeStartOverride || '')}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">کہاں تک پڑھا (اختیاری تبدیلی)</label>
+                <input name="rangeEndOverride" class="w-full" placeholder="${escapeHtml(ms.rangeEnd)}" value="${escapeHtml(ex.rangeEndOverride || '')}" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">تجوید (30 میں سے)</label>
+                <input name="tajweed" type="number" min="0" max="30" class="w-full num" value="${escapeHtml(ex.tajweed ?? '')}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">یادداشت/خواندگی (50)</label>
+                <input name="hifz" type="number" min="0" max="50" class="w-full num" value="${escapeHtml(ex.hifz ?? '')}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">اخلاق و نظم (20)</label>
+                <input name="discipline" type="number" min="0" max="20" class="w-full num" value="${escapeHtml(ex.discipline ?? '')}" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">استاذ کا تبصرہ / ہدایات</label>
+              <textarea name="remarks" rows="2" class="w-full">${escapeHtml(ex.remarks || '')}</textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">منسوخ</button>
+              <button type="submit" class="btn btn-primary btn-sm">محفوظ کریں</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveMonthlyExamForm(e, studentId, monthKey) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (!state.monthlyExams[monthKey]) state.monthlyExams[monthKey] = {};
+      state.monthlyExams[monthKey][studentId] = {
+        rangeStartOverride: fd.get('rangeStartOverride').trim(),
+        rangeEndOverride: fd.get('rangeEndOverride').trim(),
+        tajweed: fd.get('tajweed').trim(),
+        hifz: fd.get('hifz').trim(),
+        discipline: fd.get('discipline').trim(),
+        remarks: fd.get('remarks').trim()
+      };
+      saveState();
+      closeModal();
+      render();
+      showToast('ماہانہ امتحانی ریکارڈ محفوظ ہو گیا');
+    }
+
+    // =========================================================================
+    // View: Annual Record
+    // =========================================================================
+    function renderAnnual() {
+      const year = ui.annualYear;
+      const curY = new Date().getFullYear();
+      const years = [curY - 1, curY, curY + 1].map(String);
+
+      if (ui.annualStudentId !== 'all') {
+        const s = getStudentById(ui.annualStudentId);
+        if (s) return renderSingleAnnualView(s, year, years);
+      }
+
+      const list = state.students.map(s => ({ student: s, an: computeAnnualStats(year, s.id) }));
+      const monthTotalsParas = URDU_MONTHS.map((name, i) => {
+        const sum = list.reduce((acc, x) => acc + (x.an.monthly[i]?.totalParas || 0), 0);
+        return { label: name.slice(0, 4), value: round1(sum) };
+      });
+      const grandParas = round1(list.reduce((a, x) => a + x.an.totalParas, 0));
+      const grandLines = list.reduce((a, x) => a + x.an.totalLines, 0);
+      const grandPaid = list.reduce((a, x) => a + x.an.feePaid, 0);
+      const grandBal = list.reduce((a, x) => a + x.an.feeBalance, 0);
+
+      return `
+        <div class="space-y-4">
+          <div class="card p-4 flex flex-wrap items-end justify-between gap-3">
+            <div class="flex flex-wrap items-end gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">سال منتخب کریں</label>
+                <select onchange="ui.annualYear=this.value;render();" class="num">
+                  ${years.map(y => `<option value="${y}" ${year === y ? 'selected' : ''}>${y}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">طالب علم کا تفصیلی سالانہ ریکارڈ</label>
+                <select onchange="ui.annualStudentId=this.value;render();">
+                  <option value="all" selected>تمام طلبہ کا سالانہ خلاصہ</option>
+                  ${state.students.map(s => `<option value="${s.id}">${escapeHtml(s.name)} (${escapeHtml(s.dept)})</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <button class="no-print btn btn-primary btn-sm" onclick="printReport('سالانہ تعلیمی و فیس ریکارڈ - ${year}')">پرنٹ سالانہ رپورٹ</button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">سال بھر کل منزل (سپارے)</div>
+              <div class="text-2xl font-bold num mt-1" style="color:var(--primary)">${grandParas}</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">کل مقدار خواندگی (سطریں)</div>
+              <div class="text-2xl font-bold num mt-1">${grandLines}</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">سالانہ فیس وصولی</div>
+              <div class="text-xl font-bold num mt-1" style="color:var(--success)">${formatRs(grandPaid)}</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">سالانہ بقایا فیس</div>
+              <div class="text-xl font-bold num mt-1" style="color:var(--error)">${formatRs(grandBal)}</div>
+            </div>
+          </div>
+
+          <div class="card p-4 space-y-2">
+            <h2 class="font-bold text-sm">سال ${year} میں ماہ بہ ماہ سنائے گئے سپارے (تمام طلبہ)</h2>
+            ${renderBarChartSVG(monthTotalsParas, { color: 'var(--chart-3)', suffix: ' سپارے' })}
+          </div>
+
+          <div class="card overflow-hidden">
+            <div class="table-wrap">
+              <table class="text-xs min-w-[960px]">
+                <thead class="bg-[var(--secondary)] text-[var(--muted-foreground)]">
+                  <tr class="text-right">
+                    <th class="py-2.5 px-3">طالب علم</th>
+                    <th class="py-2.5 px-3">سالانہ تعلیمی سفر</th>
+                    <th class="py-2.5 px-3">مکمل سپارے</th>
+                    <th class="py-2.5 px-3">سالانہ سطریں</th>
+                    <th class="py-2.5 px-3">کل منزل سپارے</th>
+                    <th class="py-2.5 px-3">حاضری %</th>
+                    <th class="py-2.5 px-3">فیس ادا / باقی</th>
+                    <th class="py-2.5 px-3">سالانہ نتیجہ</th>
+                    <th class="py-2.5 px-3 no-print">تفصیل</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${list.map(({ student: s, an }) => `
+                    <tr class="border-t border-[var(--card-border)]">
+                      <td class="py-2.5 px-3">
+                        <div class="font-bold text-sm">${escapeHtml(s.name)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.dept)} • #${escapeHtml(s.rollNo)}</div>
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <div><strong>آغاز:</strong> ${escapeHtml(an.firstRange)}</div>
+                        <div><strong>اختتام:</strong> ${escapeHtml(an.lastRange)}</div>
+                      </td>
+                      <td class="py-2.5 px-3 num font-bold" style="color:var(--success)">${countCompletedParas(s)}/30</td>
+                      <td class="py-2.5 px-3 num">${an.totalLines}</td>
+                      <td class="py-2.5 px-3 num font-bold" style="color:var(--primary)">${an.totalParas}</td>
+                      <td class="py-2.5 px-3 num font-bold">${an.attPct}%</td>
+                      <td class="py-2.5 px-3">
+                        <div class="num" style="color:var(--success)">${formatRs(an.feePaid)}</div>
+                        <div class="num text-xs" style="color:${an.feeBalance > 0 ? 'var(--error)' : 'var(--muted-foreground)'}">باقی: ${formatRs(an.feeBalance)}</div>
+                      </td>
+                      <td class="py-2.5 px-3"><span class="badge badge-primary">${escapeHtml(an.promo.result)}</span></td>
+                      <td class="py-2.5 px-3 no-print">
+                        <div class="flex gap-1">
+                          <button class="btn btn-secondary btn-sm" onclick="ui.annualStudentId='${s.id}';render();">12 ماہ</button>
+                          <button class="btn btn-outline btn-sm" onclick="openAnnualPromoModal('${s.id}','${year}')">نتیجہ</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSingleAnnualView(s, year, years) {
+      const an = computeAnnualStats(year, s.id);
+      const parasItems = an.monthly.map(m => ({ label: m.monthName.slice(0, 4), value: m.totalParas }));
+      const attItems = an.monthly.map(m => ({ label: m.monthName.slice(0, 4), value: m.attPct }));
+
+      return `
+        <div class="space-y-4">
+          <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button class="no-print btn btn-outline btn-sm" onclick="ui.annualStudentId='all';render();">← تمام طلبہ کا سالانہ خلاصہ</button>
+              <select onchange="ui.annualYear=this.value;render();" class="num">
+                ${years.map(y => `<option value="${y}" ${year === y ? 'selected' : ''}>${y}</option>`).join('')}
+              </select>
+              <select onchange="ui.annualStudentId=this.value;render();">
+                ${state.students.map(st => `<option value="${st.id}" ${st.id === s.id ? 'selected' : ''}>${escapeHtml(st.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="no-print flex gap-2">
+              <button class="btn btn-secondary btn-sm" onclick="openAnnualPromoModal('${s.id}','${year}')">سالانہ نتیجہ لکھیں</button>
+              <button class="btn btn-primary btn-sm" onclick="printReport('سالانہ تعلیمی رپورٹ - ${escapeHtml(s.name)} (${year})')">پرنٹ کریں</button>
+            </div>
+          </div>
+
+          <div class="card p-4 grid grid-cols-2 lg:grid-cols-5 gap-3">
+            <div><div class="text-xs text-[var(--muted-foreground)]">طالب علم</div><div class="font-bold text-base">${escapeHtml(s.name)}</div><div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.dept)} • ولد ${escapeHtml(s.fatherName)}</div></div>
+            <div><div class="text-xs text-[var(--muted-foreground)]">کل منزل سپارے</div><div class="text-xl font-bold num" style="color:var(--primary)">${an.totalParas}</div></div>
+            <div><div class="text-xs text-[var(--muted-foreground)]">کل سطریں (مقدار)</div><div class="text-xl font-bold num">${an.totalLines}</div></div>
+            <div><div class="text-xs text-[var(--muted-foreground)]">سالانہ حاضری</div><div class="text-xl font-bold num" style="color:var(--success)">${an.attPct}%</div></div>
+            <div><div class="text-xs text-[var(--muted-foreground)]">نتیجہ / ترقی</div><div class="mt-1"><span class="badge badge-primary">${escapeHtml(an.promo.result)}</span></div>${an.promo.annualMarks ? `<div class="text-xs num mt-1">نمبر: ${escapeHtml(an.promo.annualMarks)}/100</div>` : ''}</div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="card p-4 space-y-2">
+              <h3 class="font-bold text-sm">ماہانہ منزل کے سپارے (${year})</h3>
+              ${renderBarChartSVG(parasItems, { color: 'var(--chart-1)', suffix: ' سپارے' })}
+            </div>
+            <div class="card p-4 space-y-2">
+              <h3 class="font-bold text-sm">ماہانہ حاضری کا فیصد (${year})</h3>
+              ${renderBarChartSVG(attItems, { color: 'var(--chart-2)', suffix: '%' })}
+            </div>
+          </div>
+
+          <div class="card overflow-hidden">
+            <div class="table-wrap">
+              <table class="text-xs min-w-[880px]">
+                <thead class="bg-[var(--secondary)] text-[var(--muted-foreground)]">
+                  <tr class="text-right">
+                    <th class="py-2.5 px-3">مہینہ</th>
+                    <th class="py-2.5 px-3">کہاں سے کہاں تک</th>
+                    <th class="py-2.5 px-3">مقدار (سطریں)</th>
+                    <th class="py-2.5 px-3">سپارے (منزل)</th>
+                    <th class="py-2.5 px-3">حاضر / غیر حاضر / رخصت</th>
+                    <th class="py-2.5 px-3">حاضری %</th>
+                    <th class="py-2.5 px-3">فیس اسٹیٹس</th>
+                    <th class="py-2.5 px-3">امتحان نمبر</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${an.monthly.map(m => `
+                    <tr class="border-t border-[var(--card-border)]">
+                      <td class="py-2 px-3 font-bold">${m.monthName}</td>
+                      <td class="py-2 px-3">${m.rangeStart === '—' ? '—' : `${escapeHtml(m.rangeStart)} ← ${escapeHtml(m.rangeEnd)}`}</td>
+                      <td class="py-2 px-3 num">${m.totalLines}</td>
+                      <td class="py-2 px-3 num font-bold" style="color:var(--primary)">${m.totalParas}</td>
+                      <td class="py-2 px-3 num">${m.present + m.late} / ${m.absent} / ${m.leave}</td>
+                      <td class="py-2 px-3 num font-semibold">${m.recordedDays > 0 ? m.attPct + '%' : '—'}</td>
+                      <td class="py-2 px-3">${m.recordedDays > 0 || state.fees[m.monthKey]?.[s.id] ? getFeeStatusBadge(m.fee.status) : '<span class="text-[var(--muted-foreground)]">—</span>'}</td>
+                      <td class="py-2 px-3 num">${m.hasMarks ? m.totalMarks + '/100' : '—'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openAnnualPromoModal(studentId, year) {
+      const s = getStudentById(studentId);
+      if (!s) return;
+      const p = state.annualPromotions[year]?.[studentId] || { result: 'زیر تعلیم', annualMarks: '', remarks: '' };
+      openModal(`
+        <div class="modal-box max-w-md p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <h3 class="font-bold text-base">سالانہ نتیجہ اور ترقی (${year})</h3>
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">بند کریں</button>
+          </div>
+          <form onsubmit="saveAnnualPromo(event, '${studentId}', '${year}')" class="space-y-3 text-sm">
+            <p class="text-xs text-[var(--muted-foreground)]">طالب علم: <strong>${escapeHtml(s.name)}</strong></p>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">سالانہ اسٹیٹس / نتیجہ</label>
+              <select name="result" class="w-full">
+                ${PROMOTION_OPTIONS.map(o => `<option value="${o}" ${p.result === o ? 'selected' : ''}>${o}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">سالانہ امتحان نمبر (100 میں سے)</label>
+              <input name="annualMarks" type="number" min="0" max="100" class="w-full num" value="${escapeHtml(p.annualMarks || '')}" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">مہتمم / استاذ کی رائے</label>
+              <textarea name="remarks" rows="2" class="w-full">${escapeHtml(p.remarks || '')}</textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">منسوخ</button>
+              <button type="submit" class="btn btn-primary btn-sm">محفوظ کریں</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveAnnualPromo(e, studentId, year) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (!state.annualPromotions[year]) state.annualPromotions[year] = {};
+      state.annualPromotions[year][studentId] = {
+        result: fd.get('result'),
+        annualMarks: fd.get('annualMarks').trim(),
+        remarks: fd.get('remarks').trim()
+      };
+      saveState();
+      closeModal();
+      render();
+      showToast('سالانہ نتیجہ محفوظ ہو گیا');
+    }
+
+    // =========================================================================
+    // View: Settings & Backup
+    // =========================================================================
+    function renderSettings() {
+      const s = state.settings;
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="card p-5 space-y-4">
+            <h2 class="font-bold text-base">مدرسہ کی تفصیلات اور سیٹنگز</h2>
+            <form onsubmit="saveSettingsForm(event)" class="space-y-3 text-sm">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">مدرسہ کا نام</label>
+                <input name="madrasaName" required class="w-full" value="${escapeHtml(s.madrasaName)}" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">مہتمم / ناظم کا نام</label>
+                <input name="muhtamim" class="w-full" value="${escapeHtml(s.muhtamim || '')}" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">فون نمبر</label>
+                  <input name="phone" class="w-full num" value="${escapeHtml(s.phone || '')}" />
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">اردو فونٹ انداز</label>
+                  <select name="fontMode" class="w-full">
+                    <option value="clean" ${s.fontMode !== 'nastaliq' ? 'selected' : ''}>واضح نسخ / سسٹم (تیز مطالعہ)</option>
+                    <option value="nastaliq" ${s.fontMode === 'nastaliq' ? 'selected' : ''}>نستعلیق انداز (اگر سسٹم میں ہو)</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">مدرسہ کا پتہ</label>
+                <input name="address" class="w-full" value="${escapeHtml(s.address || '')}" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">سیٹنگز محفوظ کریں</button>
+            </form>
+          </div>
+
+          <div class="space-y-4">
+            <div class="card p-5 space-y-3">
+              <h2 class="font-bold text-base">بیک اپ اور ایکسپورٹ (ڈیٹا حفاظت)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">آپ کا سارا ریکارڈ اس براؤزر میں خودکار محفوظ رہتا ہے۔ احتیاطاً مہینے میں ایک بار JSON بیک اپ فائل ڈاؤنلوڈ کر کے رکھ لیں۔</p>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn btn-primary btn-sm" onclick="downloadBackupJSON()">مکمل JSON بیک اپ ڈاؤنلوڈ</button>
+                <label class="btn btn-secondary btn-sm cursor-pointer">
+                  بیک اپ واپس لوڈ کریں (Import)
+                  <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+                </label>
+              </div>
+              <hr class="border-[var(--border)]" />
+              <div class="text-xs font-bold">ایکسل (CSV) فائل ڈاؤنلوڈ کریں:</div>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn btn-outline btn-sm" onclick="exportStudentsCSV()">طلبہ فہرست CSV</button>
+                <button class="btn btn-outline btn-sm" onclick="exportFeesCSV()">اس ماہ فیس CSV</button>
+                <button class="btn btn-outline btn-sm" onclick="exportMonthlyCSV()">ماہانہ رپورٹ CSV</button>
+              </div>
+            </div>
+
+            <div class="card p-5 space-y-3">
+              <h2 class="font-bold text-base">ڈیٹا مینجمنٹ</h2>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn btn-secondary btn-sm" onclick="confirmResetSample()">نمونہ ڈیٹا دوبارہ لوڈ کریں</button>
+                <button class="btn btn-danger btn-sm" onclick="confirmClearAll()">تمام ڈیٹا صاف کریں (نئی شروعات)</button>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">اگر آپ اپنے مدرسے کے اصل بچوں کا اندراج شروع کرنا چاہتے ہیں تو "تمام ڈیٹا صاف کریں" دبا کر نئے سرے سے خالی سسٹم استعمال کریں۔</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveSettingsForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.settings = {
+        madrasaName: fd.get('madrasaName').trim(),
+        muhtamim: fd.get('muhtamim').trim(),
+        phone: fd.get('phone').trim(),
+        address: fd.get('address').trim(),
+        fontMode: fd.get('fontMode')
+      };
+      saveState();
+      applyHeaderAndFont();
+      showToast('سیٹنگز محفوظ ہو گئیں');
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadBackupJSON() {
+      const name = `madrasa-backup-${getTodayISO()}.json`;
+      downloadFile(name, JSON.stringify(state, null, 2), 'application/json;charset=utf-8');
+      showToast('JSON بیک اپ فائل ڈاؤنلوڈ ہو گئی');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || !Array.isArray(parsed.students)) {
+            showToast('غلط بیک اپ فائل!', 'error');
+            return;
+          }
+          state = parsed;
+          saveState();
+          applyHeaderAndFont();
+          render();
+          showToast('بیک اپ کامیابی سے لوڈ ہو گیا');
+        } catch (err) {
+          showToast('فائل پڑھنے میں مسئلہ پیش آیا', 'error');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+      e.target.value = '';
+    }
+
+    function csvCell(v) {
+      const s = String(v ?? '').replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    function exportStudentsCSV() {
+      const header = ['داخلہ نمبر', 'نام', 'ولدیت', 'شعبہ', 'استاذ', 'فون', 'ماہانہ فیس', 'موجودہ سپارہ', 'مکمل سپارے', 'اسٹیٹس'];
+      const rows = state.students.map(s => [
+        s.rollNo, s.name, s.fatherName, s.dept, s.ustad, s.phone,
+        s.monthlyFee, s.currentPara, countCompletedParas(s), s.status
+      ]);
+      const csv = '\uFEFF' + [header, ...rows].map(r => r.map(csvCell).join(',')).join('\n');
+      downloadFile(`students-${getTodayISO()}.csv`, csv, 'text/csv;charset=utf-8');
+      showToast('طلبہ کی فہرست CSV ڈاؤنلوڈ ہو گئی');
+    }
+
+    function exportFeesCSV() {
+      const mk = ui.feeMonth;
+      const header = ['مہینہ', 'داخلہ نمبر', 'نام', 'مقررہ فیس', 'رعایت', 'واجب الادا', 'ادا شدہ', 'بقایا', 'اسٹیٹس', 'رسید نمبر', 'تاریخ'];
+      const rows = state.students.map(s => {
+        const fr = getFeeRecord(mk, s.id);
+        return [mk, s.rollNo, s.name, fr.amount, fr.discount, fr.due, fr.paid, fr.balance, fr.status, fr.receiptNo, fr.paidDate];
+      });
+      const csv = '\uFEFF' + [header, ...rows].map(r => r.map(csvCell).join(',')).join('\n');
+      downloadFile(`fees-${mk}.csv`, csv, 'text/csv;charset=utf-8');
+      showToast('فیس CSV ڈاؤنلوڈ ہو گئی');
+    }
+
+    function exportMonthlyCSV() {
+      const mk = ui.monthlyMonth;
+      const header = ['مہینہ', 'نام', 'شعبہ', 'از (شروع)', 'تا (آخر)', 'مقدار خواندگی (سطریں)', 'کل منزل سپارے', 'حاضر', 'غیر حاضر', 'رخصت', 'حاضری %', 'نمبر'];
+      const rows = state.students.map(s => {
+        const ms = computeMonthStats(mk, s.id);
+        return [mk, s.name, s.dept, ms.rangeStart, ms.rangeEnd, ms.totalLines, ms.totalParas, ms.present + ms.late, ms.absent, ms.leave, ms.attPct, ms.hasMarks ? ms.totalMarks : ''];
+      });
+      const csv = '\uFEFF' + [header, ...rows].map(r => r.map(csvCell).join(',')).join('\n');
+      downloadFile(`monthly-report-${mk}.csv`, csv, 'text/csv;charset=utf-8');
+      showToast('ماہانہ رپورٹ CSV ڈاؤنلوڈ ہو گئی');
+    }
+
+    function confirmResetSample() {
+      confirmAction('نمونہ ڈیٹا لوڈ کریں؟', 'اس سے موجودہ ریکارڈ بدل کر نمونہ طلبہ اور رپورٹس لوڈ ہو جائیں گی۔', () => {
+        state = createSampleData();
+        ui.selectedStudentId = null;
+        ui.annualStudentId = 'all';
+        saveState();
+        applyHeaderAndFont();
+        render();
+        showToast('نمونہ ڈیٹا دوبارہ لوڈ ہو گیا');
+      });
+    }
+
+    function confirmClearAll() {
+      confirmAction('تمام ڈیٹا صاف کریں؟', 'کیا آپ واقعی تمام طلبہ، حاضری، فیس اور رپورٹ ریکارڈ حذف کر کے بالکل نئی شروعات کرنا چاہتے ہیں؟ پہلے JSON بیک اپ ضرور ڈاؤنلوڈ کر لیں۔', () => {
+        state = {
+          settings: { ...state.settings },
+          students: [],
+          dailyRecords: {},
+          fees: {},
+          monthlyExams: {},
+          annualPromotions: {},
+          receiptSeq: 1001
+        };
+        ui.selectedStudentId = null;
+        ui.annualStudentId = 'all';
+        saveState();
+        render();
+        showToast('تمام ریکارڈ صاف کر دیا گیا، اب نئے طلبہ شامل کریں', 'warning');
+      });
+    }
+
+    // =========================================================================
+    // Main Render
+    // =========================================================================
+    function render() {
+      const container = document.getElementById('appView');
+      if (!container) return;
+      switch (ui.activeTab) {
+        case 'dashboard': container.innerHTML = renderDashboard(); break;
+        case 'daily': container.innerHTML = renderDaily(); break;
+        case 'students': container.innerHTML = renderStudents(); break;
+        case 'fees': container.innerHTML = renderFees(); break;
+        case 'monthly': container.innerHTML = renderMonthly(); break;
+        case 'annual': container.innerHTML = renderAnnual(); break;
+        case 'settings': container.innerHTML = renderSettings(); break;
+        default: container.innerHTML = renderDashboard();
+      }
+    }
+
+    
+    // =========================================================================
+    // Theme Toggle (Light / Dark) & PWA Install + Offline Service Worker
+    // =========================================================================
+    const THEME_KEY = 'madrasa_theme_pref_v1';
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      const isDark = mode === 'dark';
+      root.classList.toggle('dark', isDark);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+    }
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        saved = 'dark';
+      }
+      applyTheme(saved || 'light');
+    }
+    function toggleTheme() {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      applyTheme(next);
+    }
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('installBtn');
+      if (btn) btn.className = 'btn btn-primary btn-sm';
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('installBtn');
+      if (btn) btn.classList.add('hidden');
+      showToast('الحمد للہ! مدرسہ ایپ انسٹال ہو گئی');
+    });
+
+    function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then((res) => {
+          if (res.outcome === 'accepted') showToast('ایپ انسٹال ہو رہی ہے...');
+          deferredInstallPrompt = null;
+        });
+        return;
+      }
+      openModal(`
+        <div class="modal-box max-w-md p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <h3 class="text-base font-bold">موبائل یا کمپیوٹر پر ایپ انسٹال کریں</h3>
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">بند کریں</button>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">اینڈرائیڈ (Chrome):</div>
+              <p class="text-xs text-[var(--muted-foreground)]">اوپر دائیں طرف تین نقطوں (⋮) پر ٹیپ کریں اور <strong>"Install app / Add to Home screen"</strong> منتخب کریں۔</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">آئی فون (Safari):</div>
+              <p class="text-xs text-[var(--muted-foreground)]">نیچے <strong>Share</strong> بٹن دبائیں اور <strong>"Add to Home Screen"</strong> منتخب کریں۔</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">کمپیوٹر (Chrome / Edge):</div>
+              <p class="text-xs text-[var(--muted-foreground)]">ایڈریس بار کے کونے میں موجود <strong>Install (+)</strong> آئیکن پر کلک کریں۔</p>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">یہ ایپ <strong>100% آف لائن</strong> ہے — ایک بار کھلنے یا محفوظ ہونے کے بعد انٹرنیٹ کے بغیر مکمل کام کرتی ہے۔</p>
+          </div>
+        </div>
+      `);
+    }
+
+    initTheme();
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    applyHeaderAndFont();
+    render();
+  </script>
+</body>
+</html>
